@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NestJS — Documentation Vue d'ensemble (FR)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,600;0,800;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #13161e;
+      --surface2: #1a1e29;
+      --border: #252a38;
+      --accent: #e0234e;
+      --accent2: #f0384f;
+      --accent-glow: rgba(224, 35, 78, 0.18);
+      --text: #d4d8e8;
+      --text-muted: #6a738f;
+      --text-bright: #f0f2fa;
+      --code-bg: #0a0c10;
+      --code-border: #1e2230;
+      --tag-bg: #1e1124;
+      --tag-color: #d46bff;
+      --hint-bg: #0c1a14;
+      --hint-border: #1e5c38;
+      --hint-color: #4ade80;
+      --warn-bg: #1a0f0a;
+      --warn-border: #5c2e1e;
+      --warn-color: #fb923c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 15, 20, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      height: 60px;
+    }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--text-bright);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .logo-dot { color: var(--accent); }
+
+    header nav {
+      margin-left: auto;
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    header nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    header nav a:hover { color: var(--text-bright); background: var(--surface2); }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 500;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ── LAYOUT ── */
+    .shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* ── SIDEBAR ── */
+    aside {
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      padding: 2rem 0;
+      background: var(--surface);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    aside::-webkit-scrollbar { width: 4px; }
+    aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    .nav-section-title {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.5rem 1.5rem 0.3rem;
+      margin-top: 0.75rem;
+    }
+
+    aside a {
+      display: block;
+      padding: 0.3rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: all 0.15s;
+    }
+
+    aside a:hover, aside a.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    /* ── MAIN ── */
+    main {
+      padding: 3rem 4rem 6rem;
+      max-width: 860px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-bottom: 4rem;
+      position: relative;
+      padding: 3rem 3rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(224,35,78,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--text-bright);
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text);
+      font-size: 1rem;
+      max-width: 540px;
+      line-height: 1.8;
+    }
+
+    /* ── SECTIONS ── */
+    section { margin-bottom: 4rem; }
+
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chapter-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid rgba(224,35,78,0.3);
+      border-radius: 4px;
+      padding: 0.15rem 0.5rem;
+      white-space: nowrap;
+    }
+
+    h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      line-height: 1.2;
+    }
+
+    h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-bright);
+      margin: 2rem 0 0.75rem;
+    }
+
+    h4 {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 1.5rem 0 0.5rem;
+    }
+
+    p { margin-bottom: 1rem; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    strong { color: var(--text-bright); font-weight: 500; }
+
+    /* ── CODE ── */
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      overflow-x: auto;
+      margin: 1.25rem 0;
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+
+    code {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82em;
+      color: #a8b4d8;
+    }
+
+    p code, li code, td code {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 4px;
+      padding: 0.1em 0.4em;
+      color: #c4aaff;
+    }
+
+    .file-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      padding: 0.3rem 0.8rem;
+      display: inline-block;
+      margin-bottom: -1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .file-label + pre { border-radius: 0 8px 8px 8px; margin-top: 0; }
+
+    /* Keyword colors */
+    .kw { color: #ff79c6; }
+    .fn { color: #8be9fd; }
+    .str { color: #f1fa8c; }
+    .cm { color: #6272a4; }
+    .cls { color: #ffb86c; }
+    .dec { color: #50fa7b; }
+    .num { color: #bd93f9; }
+    .imp { color: #ff79c6; }
+    .mod { color: #8be9fd; }
+
+    /* ── CALLOUTS ── */
+    .callout {
+      border-radius: 8px;
+      padding: 0.9rem 1.2rem;
+      margin: 1.25rem 0;
+      font-size: 0.88rem;
+      border-left: 3px solid;
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .callout-icon { flex-shrink: 0; font-size: 1rem; line-height: 1.6; }
+
+    .callout.hint {
+      background: var(--hint-bg);
+      border-color: var(--hint-border);
+      color: var(--hint-color);
+    }
+
+    .callout.warning {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-color);
+    }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; margin: 1.25rem 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th {
+      background: var(--surface2);
+      color: var(--text-muted);
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.6rem 1rem;
+    }
+
+    td {
+      padding: 0.65rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+
+    tr:hover td { background: var(--surface2); }
+
+    /* ── FILE TREE ── */
+    .file-tree {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      margin: 1.25rem 0;
+      line-height: 2;
+    }
+
+    .file-tree .dir { color: #8be9fd; }
+    .file-tree .file { color: #a8b4d8; }
+    .file-tree .root { color: #ffb86c; font-weight: 500; }
+
+    /* ── TAG PILLS ── */
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+
+    .tag {
+      font-size: 0.72rem;
+      font-family: 'DM Mono', monospace;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      border: 1px solid rgba(212, 107, 255, 0.25);
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, var(--accent), transparent);
+      margin: 3rem 0;
+      opacity: 0.4;
+    }
+
+    /* ── TOC ── */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .toc-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      color: var(--text-bright);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.35rem;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.3rem 0.5rem;
+      border-radius: 5px;
+      transition: all 0.15s;
+    }
+
+    .toc-item:hover { color: var(--accent); background: var(--accent-glow); text-decoration: none; }
+    .toc-num { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent); min-width: 1.5rem; }
+
+    /* ── PLATFORM CARDS ── */
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: var(--accent); }
+
+    .card-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+    /* ── DECORATOR TABLE ── */
+    .dec-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 1rem;
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.82rem;
+      margin: 1.25rem 0;
+    }
+
+    .dec-grid > div {
+      padding: 0.5rem 1rem;
+      border-top: 1px solid var(--code-border);
+    }
+
+    .dec-grid > div:nth-child(-n+2) { border-top: none; }
+    .dec-grid .dk { font-family: 'DM Mono', monospace; color: #c4aaff; white-space: nowrap; }
+    .dec-grid .dv { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">Nest<span class="logo-dot">JS</span></a>
+  <span style="color:var(--text-muted); font-size:0.75rem;">Documentation française</span>
+  <nav>
+    <a href="https://docs.nestjs.com" target="_blank">Officiel</a>
+    <a href="https://courses.nestjs.com" target="_blank">Cours</a>
+    <span class="badge">v10</span>
+  </nav>
+</header>
+
+<div class="shell">
+  <aside>
+    <div class="nav-section-title">Introduction</div>
+    <a href="#intro">Introduction</a>
+    <a href="#philosophie">Philosophie</a>
+    <a href="#installation-intro">Installation</a>
+
+    <div class="nav-section-title">Vue d'ensemble</div>
+    <a href="#premiers-pas">Premiers pas</a>
+    <a href="#controllers">Contrôleurs</a>
+    <a href="#providers">Providers</a>
+    <a href="#modules">Modules</a>
+    <a href="#middleware">Middleware</a>
+    <a href="#exception-filters">Filtres d'exceptions</a>
+    <a href="#pipes">Pipes</a>
+    <a href="#guards">Guards</a>
+    <a href="#interceptors">Intercepteurs</a>
+    <a href="#decorateurs">Décorateurs personnalisés</a>
+
+    <div class="nav-section-title">Fundamentals</div>
+    <a href="#custom-providers">Providers personnalisés</a>
+    <a href="#async-providers">Providers asynchrones</a>
+    <a href="#dynamic-modules">Modules dynamiques</a>
+    <a href="#injection-scopes">Scopes d'injection</a>
+    <a href="#circular-dependency">Dépendance circulaire</a>
+    <a href="#lifecycle-events">Événements de cycle de vie</a>
+    <a href="#testing">Tests</a>
+
+    <div class="nav-section-title">Techniques</div>
+    <a href="#configuration">Configuration</a>
+    <a href="#database">Base de données</a>
+    <a href="#validation">Validation</a>
+    <a href="#caching">Cache</a>
+    <a href="#serialization">Sérialisation</a>
+    <a href="#task-scheduling">Tâches planifiées</a>
+    <a href="#logging">Logging</a>
+    <a href="#file-upload">Upload de fichiers</a>
+
+    <div class="nav-section-title">Sécurité</div>
+    <a href="#authentication">Authentification</a>
+    <a href="#authorization">Autorisation</a>
+    <a href="#encryption">Chiffrement &amp; Hachage</a>
+    <a href="#helmet">Helmet</a>
+    <a href="#cors">CORS</a>
+    <a href="#csrf">Protection CSRF</a>
+    <a href="#rate-limiting">Rate Limiting</a>
+  </aside>
+
+  <main>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-eyebrow">Documentation — Vue d'ensemble</div>
+      <h1>NestJS<br/><em>le framework</em><br/>Node.js progressif</h1>
+      <p>Un framework pour construire des applications serveur Node.js efficaces et scalables, entièrement compatible TypeScript.</p>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc-card">
+      <div class="toc-title">Sommaire — Vue d'ensemble</div>
+      <div class="toc-grid">
+        <a href="#intro" class="toc-item"><span class="toc-num">01</span> Introduction</a>
+        <a href="#premiers-pas" class="toc-item"><span class="toc-num">02</span> Premiers pas</a>
+        <a href="#controllers" class="toc-item"><span class="toc-num">03</span> Contrôleurs</a>
+        <a href="#providers" class="toc-item"><span class="toc-num">04</span> Providers</a>
+        <a href="#modules" class="toc-item"><span class="toc-num">05</span> Modules</a>
+        <a href="#middleware" class="toc-item"><span class="toc-num">06</span> Middleware</a>
+        <a href="#exception-filters" class="toc-item"><span class="toc-num">07</span> Filtres d'exceptions</a>
+        <a href="#pipes" class="toc-item"><span class="toc-num">08</span> Pipes</a>
+        <a href="#guards" class="toc-item"><span class="toc-num">09</span> Guards</a>
+        <a href="#interceptors" class="toc-item"><span class="toc-num">10</span> Intercepteurs</a>
+        <a href="#decorateurs" class="toc-item"><span class="toc-num">11</span> Décorateurs</a>
+      </div>
+    </div>
+
+    <div class="toc-card">
+      <div class="toc-title">Fundamentals</div>
+      <div class="toc-grid">
+        <a href="#custom-providers" class="toc-item"><span class="toc-num">F1</span> Providers personnalisés</a>
+        <a href="#async-providers" class="toc-item"><span class="toc-num">F2</span> Providers asynchrones</a>
+        <a href="#dynamic-modules" class="toc-item"><span class="toc-num">F3</span> Modules dynamiques</a>
+        <a href="#injection-scopes" class="toc-item"><span class="toc-num">F4</span> Scopes d'injection</a>
+        <a href="#circular-dependency" class="toc-item"><span class="toc-num">F5</span> Dépendance circulaire</a>
+        <a href="#lifecycle-events" class="toc-item"><span class="toc-num">F6</span> Cycle de vie</a>
+        <a href="#testing" class="toc-item"><span class="toc-num">F7</span> Tests</a>
+      </div>
+    </div>
+
+    <div class="toc-card">
+      <div class="toc-title">Techniques</div>
+      <div class="toc-grid">
+        <a href="#configuration" class="toc-item"><span class="toc-num">T1</span> Configuration</a>
+        <a href="#database" class="toc-item"><span class="toc-num">T2</span> Base de données</a>
+        <a href="#validation" class="toc-item"><span class="toc-num">T3</span> Validation</a>
+        <a href="#caching" class="toc-item"><span class="toc-num">T4</span> Cache</a>
+        <a href="#serialization" class="toc-item"><span class="toc-num">T5</span> Sérialisation</a>
+        <a href="#task-scheduling" class="toc-item"><span class="toc-num">T6</span> Tâches planifiées</a>
+        <a href="#logging" class="toc-item"><span class="toc-num">T7</span> Logging</a>
+        <a href="#file-upload" class="toc-item"><span class="toc-num">T8</span> Upload fichiers</a>
+      </div>
+    </div>
+
+    <div class="toc-card">
+      <div class="toc-title">Sécurité</div>
+      <div class="toc-grid">
+        <a href="#authentication" class="toc-item"><span class="toc-num">S1</span> Authentification</a>
+        <a href="#authorization" class="toc-item"><span class="toc-num">S2</span> Autorisation</a>
+        <a href="#encryption" class="toc-item"><span class="toc-num">S3</span> Chiffrement</a>
+        <a href="#helmet" class="toc-item"><span class="toc-num">S4</span> Helmet</a>
+        <a href="#cors" class="toc-item"><span class="toc-num">S5</span> CORS</a>
+        <a href="#csrf" class="toc-item"><span class="toc-num">S6</span> CSRF</a>
+        <a href="#rate-limiting" class="toc-item"><span class="toc-num">S7</span> Rate Limiting</a>
+      </div>
+    </div>
+
+    <!-- ─────── INTRODUCTION ─────── -->
+    <section id="intro">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2>Introduction</h2>
+      </div>
+
+      <p>
+        <strong>Nest (NestJS)</strong> est un framework pour construire des applications serveur <a href="https://nodejs.org" target="_blank">Node.js</a> efficaces et scalables. Il utilise du JavaScript progressif, est construit avec et supporte entièrement <strong>TypeScript</strong> (tout en permettant aux développeurs de coder en JavaScript pur), et combine des éléments de la POO (Programmation Orientée Objet), FP (Programmation Fonctionnelle) et FRP (Programmation Réactive Fonctionnelle).
+      </p>
+
+      <p>
+        Sous le capot, Nest utilise des frameworks HTTP robustes comme <strong>Express</strong> (par défaut) et peut optionnellement être configuré pour utiliser <strong>Fastify</strong>. Nest offre un niveau d'abstraction au-dessus de ces frameworks Node.js courants, tout en exposant également leurs APIs directement aux développeurs.
+      </p>
+
+      <div id="philosophie">
+        <h3>Philosophie</h3>
+        <p>
+          Ces dernières années, grâce à Node.js, JavaScript est devenu la <em>lingua franca</em> du web pour les applications front-end et back-end. Cela a donné naissance à des projets formidables comme Angular, React et Vue. Cependant, si de nombreuses librairies, helpers et outils existent pour Node.js, aucun ne résout efficacement le problème principal de l'<strong>architecture</strong>.
+        </p>
+        <p>
+          Nest fournit une architecture applicative clé-en-main qui permet aux développeurs et équipes de créer des applications hautement testables, scalables, faiblement couplées et facilement maintenables. L'architecture est fortement inspirée d'Angular.
+        </p>
+      </div>
+
+      <div id="installation-intro">
+        <h3>Installation</h3>
+        <p>Pour démarrer, vous pouvez initialiser un projet avec le <strong>Nest CLI</strong> ou cloner un projet de démarrage. La création via CLI est recommandée pour les nouveaux utilisateurs.</p>
+        <pre><code><span class="cm"># Installer le CLI globalement</span>
+$ npm i -g @nestjs/cli
+
+<span class="cm"># Créer un nouveau projet</span>
+$ nest new nom-du-projet</code></pre>
+
+        <div class="callout hint">
+          <span class="callout-icon">💡</span>
+          <span>Pour créer un projet TypeScript avec un jeu de fonctionnalités plus strict, passez le flag <code>--strict</code> à la commande <code>nest new</code>.</span>
+        </div>
+
+        <h4>Alternative via Git</h4>
+        <pre><code>$ git clone https://github.com/nestjs/typescript-starter.git project
+$ cd project
+$ npm install
+$ npm run start</code></pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─────── PREMIERS PAS ─────── -->
+    <section id="premiers-pas">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2>Premiers pas</h2>
+      </div>
+
+      <p>Dans cette section, vous découvrirez les <strong>fondamentaux essentiels</strong> de Nest. Nous allons construire une application CRUD basique qui couvre une grande partie du terrain introductif.</p>
+
+      <h3>Prérequis</h3>
+      <p>Assurez-vous que <a href="https://nodejs.org" target="_blank">Node.js</a> (version &gt;= 20) est installé sur votre système.</p>
+
+      <h3>Langage</h3>
+      <p>Nest est compatible avec <strong>TypeScript</strong> et le <strong>JavaScript pur</strong>. Nest tire parti des dernières fonctionnalités du langage, donc pour l'utiliser avec du JavaScript vanilla, un compilateur <a href="https://babeljs.io" target="_blank">Babel</a> est nécessaire.</p>
+
+      <h3>Structure du projet</h3>
+      <p>Après initialisation, le répertoire <code>src/</code> est créé et peuplé avec plusieurs fichiers essentiels :</p>
+
+      <div class="file-tree">
+        <span class="root">src/</span><br/>
+        &nbsp;&nbsp;├── <span class="file">app.controller.ts</span><br/>
+        &nbsp;&nbsp;├── <span class="file">app.controller.spec.ts</span><br/>
+        &nbsp;&nbsp;├── <span class="file">app.module.ts</span><br/>
+        &nbsp;&nbsp;├── <span class="file">app.service.ts</span><br/>
+        &nbsp;&nbsp;└── <span class="file">main.ts</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fichier</th><th>Rôle</th></tr></thead>
+          <tbody>
+            <tr><td><code>app.controller.ts</code></td><td>Un contrôleur basique avec une seule route.</td></tr>
+            <tr><td><code>app.controller.spec.ts</code></td><td>Les tests unitaires du contrôleur.</td></tr>
+            <tr><td><code>app.module.ts</code></td><td>Le module racine de l'application.</td></tr>
+            <tr><td><code>app.service.ts</code></td><td>Un service basique avec une seule méthode.</td></tr>
+            <tr><td><code>main.ts</code></td><td>Le point d'entrée qui utilise <code>NestFactory</code> pour créer l'instance de l'application.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Le fichier main.ts</h3>
+      <p>Le fichier <code>main.ts</code> contient une fonction asynchrone qui <strong>démarre</strong> notre application :</p>
+
+      <div class="file-label">main.ts</div>
+      <pre><code><span class="imp">import</span> { NestFactory } <span class="imp">from</span> <span class="str">'@nestjs/core'</span>;
+<span class="imp">import</span> { AppModule } <span class="imp">from</span> <span class="str">'./app.module'</span>;
+
+<span class="kw">async function</span> <span class="fn">bootstrap</span>() {
+  <span class="kw">const</span> app = <span class="kw">await</span> NestFactory.<span class="fn">create</span>(AppModule);
+  <span class="kw">await</span> app.<span class="fn">listen</span>(process.env.PORT ?? <span class="num">3000</span>);
+}
+<span class="fn">bootstrap</span>();</code></pre>
+
+      <p>Pour créer une instance Nest, nous utilisons la classe <code>NestFactory</code>. La méthode <code>create()</code> retourne un objet applicatif qui remplit l'interface <code>INestApplication</code>.</p>
+
+      <h3>Platforms supportées</h3>
+      <p>Nest vise à être un framework indépendant de la plateforme. Il supporte nativement deux plateformes HTTP :</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-name">platform-express</div>
+          <p>Express est un framework web minimaliste bien connu pour Node.js. Bibliothèque éprouvée en production, utilisée par défaut avec <code>@nestjs/platform-express</code>.</p>
+        </div>
+        <div class="card">
+          <div class="card-name">platform-fastify</div>
+          <p>Fastify est un framework haute performance axé sur l'efficacité maximale et la rapidité. Idéal pour les applications nécessitant un débit élevé.</p>
+        </div>
+      </div>
+
+      <h3>Démarrer l'application</h3>
+      <pre><code><span class="cm"># Mode normal</span>
+$ npm run start
+
+<span class="cm"># Mode watch (rechargement automatique)</span>
+$ npm run start:dev</code></pre>
+
+      <div class="callout hint">
+        <span class="callout-icon">💡</span>
+        <span>Pour accélérer le développement (builds x20 plus rapides), utilisez le <a href="https://docs.nestjs.com/recipes/swc" target="_blank">SWC builder</a> avec le flag <code>-b swc</code> : <code>npm run start -- -b swc</code>.</span>
+      </div>
+
+      <h3>Lint et formatage</h3>
+      <pre><code><span class="cm"># Lint et correction automatique avec ESLint</span>
+$ npm run lint
+
+<span class="cm"># Formatage avec Prettier</span>
+$ npm run format</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─────── CONTRÔLEURS ─────── -->
+    <section id="controllers">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2>Contrôleurs</h2>
+      </div>
+
+      <p>Les contrôleurs sont responsables de la gestion des <strong>requêtes entrantes</strong> et du renvoi des <strong>réponses</strong> au client. Le mécanisme de routage détermine quel contrôleur gérera chaque requête.</p>
+
+      <p>Pour créer un contrôleur basique, on utilise des classes et des <strong>décorateurs</strong>. Les décorateurs associent les classes aux métadonnées nécessaires, permettant à Nest de créer une carte de routage.</p>
+
+      <div class="callout hint">
+        <span class="callout-icon">💡</span>
+        <span>Pour créer rapidement un contrôleur CRUD avec validation intégrée, utilisez le générateur CLI : <code>nest g resource [name]</code>.</span>
+      </div>
+
+      <h3>Routing</h3>
+      <p>Le décorateur <code>@Controller()</code> est requis pour définir un contrôleur basique. On peut spécifier un préfixe de chemin optionnel :</p>
+
+      <div class="file-label">cats.controller.ts</div>
+      <pre><code><span class="imp">import</span> { Controller, Get } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="dec">@Controller</span>(<span class="str">'cats'</span>)
+<span class="kw">export class</span> <span class="cls">CatsController</span> {
+  <span class="dec">@Get</span>()
+  <span class="fn">findAll</span>(): <span class="cls">string</span> {
+    <span class="kw">return</span> <span class="str">'Cette action retourne tous les chats'</span>;
+  }
+}</code></pre>
+
+      <p>Nest mappe les requêtes <code>GET /cats</code> vers le handler <code>findAll()</code>. Le nom de la méthode est entièrement arbitraire.</p>
+
+      <h3>L'objet Request</h3>
+      <p>Les handlers ont souvent besoin d'accéder aux détails de la <strong>requête client</strong>. Vous pouvez y accéder via le décorateur <code>@Req()</code> :</p>
+
+      <div class="file-label">cats.controller.ts</div>
+      <pre><code><span class="imp">import</span> { Controller, Get, Req } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+<span class="imp">import type</span> { Request } <span class="imp">from</span> <span class="str">'express'</span>;
+
+<span class="dec">@Controller</span>(<span class="str">'cats'</span>)
+<span class="kw">export class</span> <span class="cls">CatsController</span> {
+  <span class="dec">@Get</span>()
+  <span class="fn">findAll</span>(<span class="dec">@Req</span>() request: <span class="cls">Request</span>): <span class="cls">string</span> {
+    <span class="kw">return</span> <span class="str">'Cette action retourne tous les chats'</span>;
+  }
+}</code></pre>
+
+      <h4>Décorateurs disponibles</h4>
+      <div class="dec-grid">
+        <div class="dk">@Request(), @Req()</div><div class="dv">req</div>
+        <div class="dk">@Response(), @Res()</div><div class="dv">res</div>
+        <div class="dk">@Next()</div><div class="dv">next</div>
+        <div class="dk">@Session()</div><div class="dv">req.session</div>
+        <div class="dk">@Param(key?)</div><div class="dv">req.params / req.params[key]</div>
+        <div class="dk">@Body(key?)</div><div class="dv">req.body / req.body[key]</div>
+        <div class="dk">@Query(key?)</div><div class="dv">req.query / req.query[key]</div>
+        <div class="dk">@Headers(name?)</div><div class="dv">req.headers / req.headers[name]</div>
+        <div class="dk">@Ip()</div><div class="dv">req.ip</div>
+        <div class="dk">@HostParam()</div><div class="dv">req.hosts</div>
+      </div>
+
+      <h3>Ressources HTTP</h3>
+      <p>Nest fournit des décorateurs pour toutes les méthodes HTTP standard : <code>@Get()</code>, <code>@Post()</code>, <code>@Put()</code>, <code>@Delete()</code>, <code>@Patch()</code>, <code>@Options()</code>, <code>@Head()</code>. De plus, <code>@All()</code> définit un endpoint qui les gère toutes.</p>
+
+      <div class="file-label">cats.controller.ts</div>
+      <pre><code><span class="dec">@Controller</span>(<span class="str">'cats'</span>)
+<span class="kw">export class</span> <span class="cls">CatsController</span> {
+  <span class="dec">@Post</span>()
+  <span class="fn">create</span>(): <span class="cls">string</span> {
+    <span class="kw">return</span> <span class="str">'Ajoute un nouveau chat'</span>;
+  }
+
+  <span class="dec">@Get</span>()
+  <span class="fn">findAll</span>(): <span class="cls">string</span> {
+    <span class="kw">return</span> <span class="str">'Retourne tous les chats'</span>;
+  }
+}</code></pre>
+
+      <h3>Wildcards de route</h3>
+      <p>Les routes basées sur des patterns sont supportées. Par exemple, l'astérisque (<code>*</code>) peut être utilisé comme wildcard :</p>
+      <pre><code><span class="dec">@Get</span>(<span class="str">'abcd/*'</span>)
+<span class="fn">findAll</span>() {
+  <span class="kw">return</span> <span class="str">'Cette route utilise un wildcard'</span>;
+}</code></pre>
+
+      <h3>Codes de statut</h3>
+      <p>Le code de statut par défaut est <strong>200</strong>, sauf pour les requêtes POST qui utilisent <strong>201</strong>. Utilisez le décorateur <code>@HttpCode(...)</code> pour modifier ce comportement :</p>
+      <pre><code><span class="dec">@Post</span>()
+<span class="dec">@HttpCode</span>(<span class="num">204</span>)
+<span class="fn">create</span>() {
+  <span class="kw">return</span> <span class="str">'Ajoute un nouveau chat'</span>;
+}</code></pre>
+
+      <h3>En-têtes de réponse</h3>
+      <pre><code><span class="dec">@Post</span>()
+<span class="dec">@Header</span>(<span class="str">'Cache-Control'</span>, <span class="str">'no-store'</span>)
+<span class="fn">create</span>() {
+  <span class="kw">return</span> <span class="str">'Ajoute un nouveau chat'</span>;
+}</code></pre>
+
+      <h3>Redirection</h3>
+      <pre><code><span class="dec">@Get</span>()
+<span class="dec">@Redirect</span>(<span class="str">'https://nestjs.com'</span>, <span class="num">301</span>)
+<span class="fn">redirectToHome</span>() {}</code></pre>
+
+      <h3>Paramètres de route</h3>
+      <pre><code><span class="dec">@Get</span>(<span class="str">':id'</span>)
+<span class="fn">findOne</span>(<span class="dec">@Param</span>(<span class="str">'id'</span>) id: <span class="cls">string</span>): <span class="cls">string</span> {
+  <span class="kw">return</span> <span class="str">`Retourne le chat #${id}`</span>;
+}</code></pre>
+
+      <h3>Payload de requête (DTO)</h3>
+      <p>Un <strong>DTO</strong> (Data Transfer Object) est un objet qui définit comment les données doivent être envoyées sur le réseau. Nest recommande d'utiliser des <strong>classes</strong> plutôt que des interfaces TypeScript :</p>
+
+      <div class="file-label">create-cat.dto.ts</div>
+      <pre><code><span class="kw">export class</span> <span class="cls">CreateCatDto</span> {
+  name: <span class="cls">string</span>;
+  age: <span class="cls">number</span>;
+  breed: <span class="cls">string</span>;
+}</code></pre>
+
+      <div class="file-label">cats.controller.ts</div>
+      <pre><code><span class="dec">@Post</span>()
+<span class="kw">async</span> <span class="fn">create</span>(<span class="dec">@Body</span>() createCatDto: <span class="cls">CreateCatDto</span>) {
+  <span class="kw">return</span> <span class="str">'Ajoute un nouveau chat'</span>;
+}</code></pre>
+
+      <h3>Enregistrer le contrôleur</h3>
+      <p>Les contrôleurs doivent toujours faire partie d'un module. Enregistrez-les dans le tableau <code>controllers</code> du décorateur <code>@Module()</code> :</p>
+
+      <div class="file-label">app.module.ts</div>
+      <pre><code><span class="imp">import</span> { Module } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+<span class="imp">import</span> { CatsController } <span class="imp">from</span> <span class="str">'./cats/cats.controller'</span>;
+
+<span class="dec">@Module</span>({
+  controllers: [CatsController],
+})
+<span class="kw">export class</span> <span class="cls">AppModule</span> {}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─────── PROVIDERS ─────── -->
+    <section id="providers">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2>Providers</h2>
+      </div>
+
+      <p>Les providers sont un concept fondamental de Nest. De nombreuses classes Nest de base peuvent être traitées comme des providers — services, repositories, factories, helpers, etc. L'idée principale d'un provider est qu'il peut être <strong>injecté</strong> comme dépendance.</p>
+
+      <h3>Services</h3>
+      <p>Commençons par créer un <code>CatsService</code> simple. Ce service sera responsable du stockage et de la récupération des données, et est conçu pour être utilisé par le <code>CatsController</code> :</p>
+
+      <div class="file-label">cats.service.ts</div>
+      <pre><code><span class="imp">import</span> { Injectable } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+<span class="imp">import</span> { Cat } <span class="imp">from</span> <span class="str">'./interfaces/cat.interface'</span>;
+
+<span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">CatsService</span> {
+  <span class="kw">private readonly</span> cats: <span class="cls">Cat</span>[] = [];
+
+  <span class="fn">create</span>(cat: <span class="cls">Cat</span>) {
+    this.cats.<span class="fn">push</span>(cat);
+  }
+
+  <span class="fn">findAll</span>(): <span class="cls">Cat</span>[] {
+    <span class="kw">return</span> this.cats;
+  }
+}</code></pre>
+
+      <div class="callout hint">
+        <span class="callout-icon">💡</span>
+        <span>Pour créer un service via le CLI : <code>$ nest g service cats</code></span>
+      </div>
+
+      <h3>Injection de dépendances</h3>
+      <p>Nest est construit autour du design pattern puissant connu sous le nom d'<strong>injection de dépendances</strong>. Dans Nest, les dépendances sont injectées via le <strong>constructeur</strong> :</p>
+
+      <div class="file-label">cats.controller.ts</div>
+      <pre><code><span class="dec">@Controller</span>(<span class="str">'cats'</span>)
+<span class="kw">export class</span> <span class="cls">CatsController</span> {
+  <span class="kw">constructor</span>(<span class="kw">private readonly</span> catsService: <span class="cls">CatsService</span>) {}
+
+  <span class="dec">@Post</span>()
+  <span class="kw">async</span> <span class="fn">create</span>(<span class="dec">@Body</span>() createCatDto: <span class="cls">CreateCatDto</span>) {
+    this.catsService.<span class="fn">create</span>(createCatDto);
+  }
+
+  <span class="dec">@Get</span>()
+  <span class="kw">async</span> <span class="fn">findAll</span>(): <span class="cls">Promise</span>&lt;<span class="cls">Cat</span>[]&gt; {
+    <span class="kw">return</span> this.catsService.<span class="fn">findAll</span>();
+  }
+}</code></pre>
+
+      <h3>Enregistrer un provider</h3>
+      <div class="file-label">app.module.ts</div>
+      <pre><code><span class="dec">@Module</span>({
+  controllers: [CatsController],
+  providers: [CatsService],
+})
+<span class="kw">export class</span> <span class="cls">AppModule</span> {}</code></pre>
+
+      <div class="tags">
+        <span class="tag">@Injectable()</span>
+        <span class="tag">Singleton</span>
+        <span class="tag">Injection de dépendances</span>
+        <span class="tag">IoC Container</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─────── MODULES ─────── -->
+    <section id="modules">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2>Modules</h2>
+      </div>
+
+      <p>Un module est une classe annotée avec le décorateur <code>@Module()</code>. Ce décorateur fournit des métadonnées que Nest utilise pour organiser la structure de l'application.</p>
+
+      <p>Chaque application a au moins un module — le <strong>module racine</strong>. Nest utilise celui-ci comme point de départ pour construire le <em>graphe de l'application</em>.</p>
+
+      <h3>Le décorateur @Module()</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Propriété</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>providers</code></td><td>Les providers instanciés par l'injecteur Nest et partagés dans ce module.</td></tr>
+            <tr><td><code>controllers</code></td><td>Les contrôleurs définis dans ce module qui doivent être instanciés.</td></tr>
+            <tr><td><code>imports</code></td><td>La liste des modules importés qui exportent les providers requis par ce module.</td></tr>
+            <tr><td><code>exports</code></td><td>Le sous-ensemble de providers fournis par ce module et disponibles dans d'autres modules.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Module feature (CatsModule)</h3>
+      <div class="file-label">cats/cats.module.ts</div>
+      <pre><code><span class="imp">import</span> { Module } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+<span class="imp">import</span> { CatsController } <span class="imp">from</span> <span class="str">'./cats.controller'</span>;
+<span class="imp">import</span> { CatsService } <span class="imp">from</span> <span class="str">'./cats.service'</span>;
+
+<span class="dec">@Module</span>({
+  controllers: [CatsController],
+  providers: [CatsService],
+})
+<span class="kw">export class</span> <span class="cls">CatsModule</span> {}</code></pre>
+
+      <div class="callout hint">
+        <span class="callout-icon">💡</span>
+        <span>Pour créer un module via le CLI : <code>$ nest g module cats</code></span>
+      </div>
+
+      <h3>Modules partagés</h3>
+      <p>Dans Nest, les modules sont des <strong>singletons</strong> par défaut. Pour partager un provider entre plusieurs modules, exportez-le dans le module qui le fournit, puis importez ce module :</p>
+
+      <pre><code><span class="dec">@Module</span>({
+  controllers: [CatsController],
+  providers: [CatsService],
+  exports: [CatsService]  <span class="cm">// ← rendre CatsService disponible à l'extérieur</span>
+})
+<span class="kw">export class</span> <span class="cls">CatsModule</span> {}</code></pre>
+
+      <h3>Modules globaux</h3>
+      <p>Pour rendre un module global (accessible partout sans import), utilisez le décorateur <code>@Global()</code> :</p>
+      <pre><code><span class="imp">import</span> { Global, Module } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="dec">@Global</span>()
+<span class="dec">@Module</span>({
+  providers: [CatsService],
+  exports: [CatsService],
+})
+<span class="kw">export class</span> <span class="cls">CatsModule</span> {}</code></pre>
+
+      <div class="callout warning">
+        <span class="callout-icon">⚠️</span>
+        <span>Rendre tout global n'est pas une bonne pratique de conception. Les modules globaux sont disponibles pour réduire la quantité de boilerplate nécessaire, mais l'import reste la méthode préférée.</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─────── MIDDLEWARE ─────── -->
+    <section id="middleware">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2>Middleware</h2>
+      </div>
+
+      <p>Un middleware est une fonction appelée <strong>avant</strong> le handler de route. Les fonctions middleware ont accès aux objets <code>request</code> et <code>response</code>, ainsi qu'à la fonction <code>next()</code>.</p>
+
+      <p>Le middleware Nest est, par défaut, équivalent au middleware <a href="https://expressjs.com/en/guide/using-middleware.html" target="_blank">express</a>.</p>
+
+      <h3>Implémentation</h3>
+      <p>Un middleware personnalisé Nest peut être implémenté sous forme de <strong>fonction</strong> ou de <strong>classe</strong> avec le décorateur <code>@Injectable()</code>. La classe doit implémenter l'interface <code>NestMiddleware</code> :</p>
+
+      <div class="file-label">logger.middleware.ts</div>
+      <pre><code><span class="imp">import</span> { Injectable, NestMiddleware } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+<span class="imp">import</span> { Request, Response, NextFunction } <span class="imp">from</span> <span class="str">'express'</span>;
+
+<span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">LoggerMiddleware</span> <span class="kw">implements</span> <span class="cls">NestMiddleware</span> {
+  <span class="fn">use</span>(req: <span class="cls">Request</span>, res: <span class="cls">Response</span>, next: <span class="cls">NextFunction</span>) {
+    console.<span class="fn">log</span>(<span class="str">'Requête reçue...'</span>);
+    <span class="fn">next</span>();
+  }
+}</code></pre>
+
+      <h3>Application du middleware</h3>
+      <pre><code><span class="dec">@Module</span>({
+  imports: [CatsModule],
+})
+<span class="kw">export class</span> <span class="cls">AppModule</span> <span class="kw">implements</span> <span class="cls">NestModule</span> {
+  <span class="fn">configure</span>(consumer: <span class="cls">MiddlewareConsumer</span>) {
+    consumer
+      .<span class="fn">apply</span>(LoggerMiddleware)
+      .<span class="fn">forRoutes</span>(<span class="str">'cats'</span>);
+  }
+}</code></pre>
+
+      <h3>Middleware fonctionnel</h3>
+      <p>Pour un middleware simple sans dépendances, utilisez la forme <strong>fonctionnelle</strong> :</p>
+      <pre><code><span class="kw">export function</span> <span class="fn">logger</span>(req: <span class="cls">Request</span>, res: <span class="cls">Response</span>, next: <span class="cls">NextFunction</span>) {
+  console.<span class="fn">log</span>(<span class="str">`Requête reçue...`</span>);
+  <span class="fn">next</span>();
+}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─────── EXCEPTION FILTERS ─────── -->
+    <section id="exception-filters">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2>Filtres d'exceptions</h2>
+      </div>
+
+      <p>Nest dispose d'une <strong>couche d'exceptions</strong> intégrée responsable du traitement de toutes les exceptions non gérées dans une application. Lorsqu'une exception n'est pas gérée par votre code applicatif, elle est interceptée par cette couche, qui envoie automatiquement une réponse conviviale.</p>
+
+      <h3>Exceptions HTTP standard</h3>
+      <p>Nest fournit une classe <code>HttpException</code> de base exposée par le package <code>@nestjs/common</code>.</p>
+      <pre><code><span class="dec">@Get</span>()
+<span class="kw">async</span> <span class="fn">findAll</span>() {
+  <span class="kw">throw new</span> <span class="cls">HttpException</span>(<span class="str">'Interdit'</span>, HttpStatus.FORBIDDEN);
+}</code></pre>
+
+      <p>Lorsque le client appelle cet endpoint, la réponse ressemble à :</p>
+      <pre><code>{
+  <span class="str">"statusCode"</span>: <span class="num">403</span>,
+  <span class="str">"message"</span>: <span class="str">"Interdit"</span>
+}</code></pre>
+
+      <h3>Exceptions intégrées</h3>
+      <div class="tags">
+        <span class="tag">BadRequestException</span>
+        <span class="tag">UnauthorizedException</span>
+        <span class="tag">NotFoundException</span>
+        <span class="tag">ForbiddenException</span>
+        <span class="tag">NotAcceptableException</span>
+        <span class="tag">RequestTimeoutException</span>
+        <span class="tag">ConflictException</span>
+        <span class="tag">InternalServerErrorException</span>
+        <span class="tag">NotImplementedException</span>
+        <span class="tag">ServiceUnavailableException</span>
+      </div>
+
+      <h3>Filtres d'exceptions personnalisés</h3>
+      <p>Vous pouvez souhaiter un contrôle total sur la couche d'exceptions. Un filtre d'exception personnalisé vous permet d'ajouter de la logique métier :</p>
+
+      <div class="file-label">http-exception.filter.ts</div>
+      <pre><code><span class="imp">import</span> { ExceptionFilter, Catch, ArgumentsHost, HttpException } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="dec">@Catch</span>(HttpException)
+<span class="kw">export class</span> <span class="cls">HttpExceptionFilter</span> <span class="kw">implements</span> <span class="cls">ExceptionFilter</span> {
+  <span class="fn">catch</span>(exception: <span class="cls">HttpException</span>, host: <span class="cls">ArgumentsHost</span>) {
+    <span class="kw">const</span> ctx = host.<span class="fn">switchToHttp</span>();
+    <span class="kw">const</span> response = ctx.<span class="fn">getResponse</span>();
+    <span class="kw">const</span> status = exception.<span class="fn">getStatus</span>();
+
+    response.<span class="fn">status</span>(status).<span class="fn">json</span>({
+      statusCode: status,
+      timestamp: <span class="kw">new</span> <span class="cls">Date</span>().<span class="fn">toISOString</span>(),
+      message: exception.<span class="fn">message</span>,
+    });
+  }
+}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─────── PIPES ─────── -->
+    <section id="pipes">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2>Pipes</h2>
+      </div>
+
+      <p>Un pipe est une classe annotée avec le décorateur <code>@Injectable()</code> qui implémente l'interface <code>PipeTransform</code>. Les pipes ont deux cas d'usage typiques :</p>
+
+      <ul style="padding-left:1.5rem; margin-bottom:1rem; color: var(--text);">
+        <li><strong>Transformation</strong> — transformer les données d'entrée vers la forme désirée (ex: chaîne → entier)</li>
+        <li><strong>Validation</strong> — évaluer les données d'entrée et les laisser passer ou lever une exception</li>
+      </ul>
+
+      <h3>Pipes intégrés</h3>
+      <div class="tags">
+        <span class="tag">ValidationPipe</span>
+        <span class="tag">ParseIntPipe</span>
+        <span class="tag">ParseFloatPipe</span>
+        <span class="tag">ParseBoolPipe</span>
+        <span class="tag">ParseArrayPipe</span>
+        <span class="tag">ParseUUIDPipe</span>
+        <span class="tag">ParseEnumPipe</span>
+        <span class="tag">DefaultValuePipe</span>
+        <span class="tag">ParseFilePipe</span>
+      </div>
+
+      <h3>Liaison de pipes</h3>
+      <pre><code><span class="dec">@Get</span>(<span class="str">':id'</span>)
+<span class="kw">async</span> <span class="fn">findOne</span>(<span class="dec">@Param</span>(<span class="str">'id'</span>, <span class="cls">ParseIntPipe</span>) id: <span class="cls">number</span>) {
+  <span class="kw">return</span> this.catsService.<span class="fn">findOne</span>(id);
+}</code></pre>
+
+      <p>Si le paramètre <code>id</code> n'est pas un entier, Nest lèvera une exception avant que le handler ne soit appelé :</p>
+      <pre><code>{
+  <span class="str">"statusCode"</span>: <span class="num">400</span>,
+  <span class="str">"message"</span>: <span class="str">"La validation a échoué (entier numérique attendu)"</span>,
+  <span class="str">"error"</span>: <span class="str">"Bad Request"</span>
+}</code></pre>
+
+      <h3>Pipe personnalisé</h3>
+      <div class="file-label">validation.pipe.ts</div>
+      <pre><code><span class="imp">import</span> { PipeTransform, Injectable, ArgumentMetadata } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">ValidationPipe</span> <span class="kw">implements</span> <span class="cls">PipeTransform</span> {
+  <span class="fn">transform</span>(value: <span class="cls">any</span>, metadata: <span class="cls">ArgumentMetadata</span>) {
+    <span class="kw">return</span> value; <span class="cm">// transformer ou valider ici</span>
+  }
+}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─────── GUARDS ─────── -->
+    <section id="guards">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2>Guards</h2>
+      </div>
+
+      <p>Un guard est une classe annotée avec le décorateur <code>@Injectable()</code> qui implémente l'interface <code>CanActivate</code>. Les guards ont une <strong>responsabilité unique</strong> : déterminer si une requête donnée sera gérée par le handler de route ou non, en fonction de certaines conditions (permissions, rôles, ACLs, etc.).</p>
+
+      <p>Les guards sont exécutés <strong>après</strong> tous les middlewares mais <strong>avant</strong> tout intercepteur ou pipe.</p>
+
+      <h3>Guard d'autorisation</h3>
+      <div class="file-label">auth.guard.ts</div>
+      <pre><code><span class="imp">import</span> { Injectable, CanActivate, ExecutionContext } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+<span class="imp">import</span> { Observable } <span class="imp">from</span> <span class="str">'rxjs'</span>;
+
+<span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">AuthGuard</span> <span class="kw">implements</span> <span class="cls">CanActivate</span> {
+  <span class="fn">canActivate</span>(
+    context: <span class="cls">ExecutionContext</span>,
+  ): <span class="cls">boolean</span> | <span class="cls">Promise</span>&lt;<span class="cls">boolean</span>&gt; | <span class="cls">Observable</span>&lt;<span class="cls">boolean</span>&gt; {
+    <span class="kw">const</span> request = context.<span class="fn">switchToHttp</span>().<span class="fn">getRequest</span>();
+    <span class="kw">return</span> this.<span class="fn">validateRequest</span>(request);
+  }
+
+  <span class="kw">private</span> <span class="fn">validateRequest</span>(request: <span class="cls">any</span>): <span class="cls">boolean</span> {
+    <span class="cm">// Logique de validation du token, session, etc.</span>
+    <span class="kw">return</span> <span class="kw">true</span>;
+  }
+}</code></pre>
+
+      <h3>Liaison d'un guard</h3>
+      <pre><code><span class="dec">@Controller</span>(<span class="str">'cats'</span>)
+<span class="dec">@UseGuards</span>(AuthGuard)
+<span class="kw">export class</span> <span class="cls">CatsController</span> {}</code></pre>
+
+      <div class="callout hint">
+        <span class="callout-icon">💡</span>
+        <span>Pour un guard global : <code>app.useGlobalGuards(new AuthGuard())</code></span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─────── INTERCEPTEURS ─────── -->
+    <section id="interceptors">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2>Intercepteurs</h2>
+      </div>
+
+      <p>Un intercepteur est une classe annotée avec le décorateur <code>@Injectable()</code> qui implémente l'interface <code>NestInterceptor</code>. Les intercepteurs sont inspirés de la technique de <strong>Programmation Orientée Aspect (AOP)</strong> et permettent de :</p>
+
+      <ul style="padding-left:1.5rem; margin-bottom:1rem; color: var(--text);">
+        <li>Lier une logique supplémentaire avant/après l'exécution d'une méthode</li>
+        <li>Transformer le résultat retourné par une fonction</li>
+        <li>Transformer l'exception levée par une fonction</li>
+        <li>Étendre le comportement de base d'une fonction</li>
+        <li>Remplacer complètement une fonction (caching, par exemple)</li>
+      </ul>
+
+      <h3>Exemple de base</h3>
+      <div class="file-label">logging.interceptor.ts</div>
+      <pre><code><span class="imp">import</span> { Injectable, NestInterceptor, ExecutionContext, CallHandler } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+<span class="imp">import</span> { Observable } <span class="imp">from</span> <span class="str">'rxjs'</span>;
+<span class="imp">import</span> { tap } <span class="imp">from</span> <span class="str">'rxjs/operators'</span>;
+
+<span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">LoggingInterceptor</span> <span class="kw">implements</span> <span class="cls">NestInterceptor</span> {
+  <span class="fn">intercept</span>(context: <span class="cls">ExecutionContext</span>, next: <span class="cls">CallHandler</span>): <span class="cls">Observable</span>&lt;<span class="cls">any</span>&gt; {
+    console.<span class="fn">log</span>(<span class="str">'Avant le handler...'</span>);
+    <span class="kw">const</span> now = Date.<span class="fn">now</span>();
+    <span class="kw">return</span> next
+      .<span class="fn">handle</span>()
+      .pipe(<span class="fn">tap</span>(() => console.<span class="fn">log</span>(<span class="str">`Après le handler... ${Date.now() - now}ms`</span>)));
+  }
+}</code></pre>
+
+      <h3>Liaison d'un intercepteur</h3>
+      <pre><code><span class="dec">@UseInterceptors</span>(LoggingInterceptor)
+<span class="kw">export class</span> <span class="cls">CatsController</span> {}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─────── DÉCORATEURS PERSONNALISÉS ─────── -->
+    <section id="decorateurs">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2>Décorateurs personnalisés</h2>
+      </div>
+
+      <p>Nest est construit autour d'un mécanisme appelé <strong>décorateurs</strong>. Les décorateurs sont simplement des fonctions qui appliquent une logique à la cible (classe, méthode ou propriété) à laquelle elles sont attachées.</p>
+
+      <h3>Décorateurs de paramètres</h3>
+      <p>Vous pouvez créer des décorateurs de paramètres personnalisés avec la fonction <code>createParamDecorator()</code> :</p>
+
+      <div class="file-label">user.decorator.ts</div>
+      <pre><code><span class="imp">import</span> { createParamDecorator, ExecutionContext } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="kw">export const</span> User = <span class="fn">createParamDecorator</span>(
+  (data: <span class="cls">unknown</span>, ctx: <span class="cls">ExecutionContext</span>) => {
+    <span class="kw">const</span> request = ctx.<span class="fn">switchToHttp</span>().<span class="fn">getRequest</span>();
+    <span class="kw">return</span> request.user;
+  },
+);</code></pre>
+
+      <p>Utilisation dans un contrôleur :</p>
+      <pre><code><span class="dec">@Get</span>()
+<span class="kw">async</span> <span class="fn">findOne</span>(<span class="dec">@User</span>() user: <span class="cls">UserEntity</span>) {
+  console.<span class="fn">log</span>(user);
+}</code></pre>
+
+      <h3>Décorateurs avec données</h3>
+      <pre><code><span class="kw">export const</span> User = <span class="fn">createParamDecorator</span>(
+  (data: <span class="cls">string</span>, ctx: <span class="cls">ExecutionContext</span>) => {
+    <span class="kw">const</span> request = ctx.<span class="fn">switchToHttp</span>().<span class="fn">getRequest</span>();
+    <span class="kw">const</span> user = request.user;
+    <span class="kw">return</span> data ? user?.[data] : user;
+  },
+);
+
+<span class="cm">// Utilisation</span>
+<span class="dec">@Get</span>()
+<span class="kw">async</span> <span class="fn">findOne</span>(<span class="dec">@User</span>(<span class="str">'firstName'</span>) firstName: <span class="cls">string</span>) {
+  console.<span class="fn">log</span>(<span class="str">`Bonjour ${firstName}`</span>);
+}</code></pre>
+
+      <h3>Composition de décorateurs</h3>
+      <p>Nest fournit un helper pour composer plusieurs décorateurs en un seul, ce qui rend le code plus propre :</p>
+      <pre><code><span class="imp">import</span> { applyDecorators } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="kw">export function</span> <span class="fn">Auth</span>(...roles: <span class="cls">Role</span>[]) {
+  <span class="kw">return</span> <span class="fn">applyDecorators</span>(
+    <span class="fn">SetMetadata</span>(<span class="str">'roles'</span>, roles),
+    <span class="fn">UseGuards</span>(AuthGuard, RolesGuard),
+    <span class="fn">ApiBearerAuth</span>(),
+    <span class="fn">ApiUnauthorizedResponse</span>({ description: <span class="str">'Non autorisé'</span> }),
+  );
+}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════════════════════════════════
+         FUNDAMENTALS
+    ════════════════════════════════════════════════ -->
+    <div style="font-family:'Fraunces',serif; font-size:2rem; font-weight:800; color:var(--text-bright); margin-bottom:2rem; padding:1.5rem 2rem; background:var(--surface); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; gap:1rem;">
+      <span style="color:var(--accent); font-size:1.2rem;">⬡</span> Fundamentals
+    </div>
+
+    <!-- F1 — Providers personnalisés -->
+    <section id="custom-providers">
+      <div class="chapter-header">
+        <span class="chapter-num">F1</span>
+        <h2>Providers personnalisés</h2>
+      </div>
+
+      <p>Le conteneur IoC (Inversion of Control) de Nest gère les relations entre providers. Cette fonctionnalité sous-tend l'injection de dépendances. Au-delà de <code>@Injectable()</code>, Nest propose plusieurs syntaxes avancées pour définir des providers.</p>
+
+      <h3>Value providers — useValue</h3>
+      <p>Utile pour injecter une valeur constante, une bibliothèque externe, ou un objet mocké pour les tests :</p>
+      <pre><code><span class="kw">const</span> mockCatsService = {
+  <span class="fn">findAll</span>: () => [{ name: <span class="str">'Chat mocké'</span> }],
+};
+
+<span class="dec">@Module</span>({
+  providers: [
+    {
+      provide: CatsService,
+      useValue: mockCatsService,
+    },
+  ],
+})
+<span class="kw">export class</span> <span class="cls">CatsModule</span> {}</code></pre>
+
+      <h3>Class providers — useClass</h3>
+      <p>Permet de substituer dynamiquement la classe utilisée pour un token :</p>
+      <pre><code><span class="kw">const</span> configServiceProvider = {
+  provide: ConfigService,
+  useClass:
+    process.env.NODE_ENV === <span class="str">'development'</span>
+      ? DevelopmentConfigService
+      : ProductionConfigService,
+};
+
+<span class="dec">@Module</span>({
+  providers: [configServiceProvider],
+})
+<span class="kw">export class</span> <span class="cls">AppModule</span> {}</code></pre>
+
+      <h3>Factory providers — useFactory</h3>
+      <p>Permet de créer des providers dynamiquement. La factory peut accepter d'autres providers en tant que dépendances :</p>
+      <pre><code><span class="kw">const</span> connectionProvider = {
+  provide: <span class="str">'CONNECTION'</span>,
+  useFactory: (optionsProvider: <span class="cls">OptionsProvider</span>) => {
+    <span class="kw">const</span> options = optionsProvider.<span class="fn">get</span>();
+    <span class="kw">return new</span> <span class="cls">DatabaseConnection</span>(options);
+  },
+  inject: [OptionsProvider],
+};</code></pre>
+
+      <h3>Alias providers — useExisting</h3>
+      <p>Crée un alias vers un provider existant, permettant à deux tokens de référencer le même provider :</p>
+      <pre><code><span class="dec">@Module</span>({
+  providers: [
+    LoggerService,
+    { provide: <span class="str">'AliasedLoggerService'</span>, useExisting: LoggerService },
+  ],
+})</code></pre>
+
+      <div class="callout hint">
+        <span class="callout-icon">💡</span>
+        <span>Les tokens de provider non-string peuvent être des classes, des <code>Symbol</code> ou des <code>InjectionToken</code>. Injectez-les avec <code>@Inject('MON_TOKEN')</code>.</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- F2 — Providers asynchrones -->
+    <section id="async-providers">
+      <div class="chapter-header">
+        <span class="chapter-num">F2</span>
+        <h2>Providers asynchrones</h2>
+      </div>
+
+      <p>Parfois, le démarrage de l'application doit être retardé jusqu'à ce qu'une ou plusieurs <strong>tâches asynchrones</strong> soient terminées. Par exemple, vous ne voulez pas accepter des requêtes avant que la connexion à la base de données soit établie.</p>
+
+      <p>La syntaxe consiste à utiliser <code>async/await</code> avec <code>useFactory</code>. Nest attendra la résolution de la promesse avant d'instancier toute classe qui dépend de ce provider :</p>
+
+      <pre><code>{
+  provide: <span class="str">'ASYNC_CONNECTION'</span>,
+  useFactory: <span class="kw">async</span> () => {
+    <span class="kw">const</span> connection = <span class="kw">await</span> <span class="fn">createConnection</span>(options);
+    <span class="kw">return</span> connection;
+  },
+}</code></pre>
+
+      <h3>Injection</h3>
+      <p>Les providers asynchrones sont injectés dans d'autres composants via leur token, comme n'importe quel autre provider :</p>
+      <pre><code><span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">CatsService</span> {
+  <span class="kw">constructor</span>(<span class="dec">@Inject</span>(<span class="str">'ASYNC_CONNECTION'</span>) <span class="kw">private</span> connection: <span class="cls">Connection</span>) {}
+}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- F3 — Modules dynamiques -->
+    <section id="dynamic-modules">
+      <div class="chapter-header">
+        <span class="chapter-num">F3</span>
+        <h2>Modules dynamiques</h2>
+      </div>
+
+      <p>Les modules dynamiques permettent de créer des modules <strong>personnalisables</strong> qui peuvent enregistrer et configurer des providers de manière dynamique. Ils sont très utiles pour créer des modules configurables réutilisables.</p>
+
+      <div class="file-label">database.module.ts</div>
+      <pre><code><span class="imp">import</span> { Module, DynamicModule } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+<span class="imp">import</span> { DatabaseService } <span class="imp">from</span> <span class="str">'./database.service'</span>;
+
+<span class="dec">@Module</span>({})
+<span class="kw">export class</span> <span class="cls">DatabaseModule</span> {
+  <span class="kw">static</span> <span class="fn">forRoot</span>(entities = [], options?): <span class="cls">DynamicModule</span> {
+    <span class="kw">const</span> providers = <span class="fn">createDatabaseProviders</span>(options, entities);
+    <span class="kw">return</span> {
+      module: DatabaseModule,
+      providers: providers,
+      exports: providers,
+    };
+  }
+}</code></pre>
+
+      <h3>Utilisation</h3>
+      <pre><code><span class="imp">import</span> { Module } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+<span class="imp">import</span> { DatabaseModule } <span class="imp">from</span> <span class="str">'./database/database.module'</span>;
+<span class="imp">import</span> { User } <span class="imp">from</span> <span class="str">'./users/entities/user.entity'</span>;
+
+<span class="dec">@Module</span>({
+  imports: [DatabaseModule.<span class="fn">forRoot</span>([User])],
+})
+<span class="kw">export class</span> <span class="cls">AppModule</span> {}</code></pre>
+
+      <div class="callout hint">
+        <span class="callout-icon">💡</span>
+        <span>La convention <code>forRoot()</code> configure un module pour une utilisation immédiate, tandis que <code>forFeature()</code> permet d'affiner la configuration pour un contexte spécifique.</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- F4 — Scopes d'injection -->
+    <section id="injection-scopes">
+      <div class="chapter-header">
+        <span class="chapter-num">F4</span>
+        <h2>Scopes d'injection</h2>
+      </div>
+
+      <p>Dans Nest, presque tout est partagé entre les requêtes entrantes (singleton par défaut). Node.js ne suit pas le modèle Multi-Thread Stateless, donc les instances singleton sont entièrement <strong>sûres</strong> pour nos applications.</p>
+
+      <p>Cependant, il existe des cas où un cycle de vie par requête est souhaitable : cache GraphQL par requête, tracking, multi-tenancy…</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Scope</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>DEFAULT</code></td>
+              <td>Une seule instance partagée dans toute l'application. Durée de vie liée au cycle de l'application. <strong>Utilisé par défaut.</strong></td>
+            </tr>
+            <tr>
+              <td><code>REQUEST</code></td>
+              <td>Une nouvelle instance créée exclusivement pour chaque <strong>requête</strong> entrante. L'instance est détruite après traitement de la requête.</td>
+            </tr>
+            <tr>
+              <td><code>TRANSIENT</code></td>
+              <td>Providers non partagés entre consommateurs. Chaque consommateur qui injecte un provider transient reçoit une instance dédiée et fraîche.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Utilisation</h3>
+      <pre><code><span class="imp">import</span> { Injectable, Scope } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="dec">@Injectable</span>({ scope: Scope.REQUEST })
+<span class="kw">export class</span> <span class="cls">CatsService</span> {}</code></pre>
+
+      <p>Pour les contrôleurs, le scope s'applique aussi :</p>
+      <pre><code><span class="dec">@Controller</span>({
+  path: <span class="str">'cats'</span>,
+  scope: Scope.REQUEST,
+})
+<span class="kw">export class</span> <span class="cls">CatsController</span> {}</code></pre>
+
+      <div class="callout warning">
+        <span class="callout-icon">⚠️</span>
+        <span>Les providers REQUEST et TRANSIENT ont un impact sur les performances. Nest doit instancier plus d'objets à chaque requête. Utilisez le scope DEFAULT (singleton) chaque fois que possible.</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- F5 — Dépendance circulaire -->
+    <section id="circular-dependency">
+      <div class="chapter-header">
+        <span class="chapter-num">F5</span>
+        <h2>Dépendance circulaire</h2>
+      </div>
+
+      <p>Une dépendance circulaire se produit lorsque deux classes dépendent l'une de l'autre. Par exemple, le module A importe le module B et le module B importe le module A. Nest permet les dépendances circulaires entre modules et providers, mais leur usage doit rester exceptionnel.</p>
+
+      <h3>Référence anticipée — forwardRef()</h3>
+      <p>La technique la plus courante pour résoudre la circularité est <code>forwardRef()</code>. Elle permet à Nest de référencer une classe qui n'est pas encore définie :</p>
+
+      <div class="file-label">cats.service.ts</div>
+      <pre><code><span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">CatsService</span> {
+  <span class="kw">constructor</span>(
+    <span class="dec">@Inject</span>(<span class="fn">forwardRef</span>(() => CommonService))
+    <span class="kw">private</span> commonService: <span class="cls">CommonService</span>,
+  ) {}
+}</code></pre>
+
+      <h3>Entre modules</h3>
+      <pre><code><span class="dec">@Module</span>({
+  imports: [<span class="fn">forwardRef</span>(() => CatsModule)],
+})
+<span class="kw">export class</span> <span class="cls">CommonModule</span> {}</code></pre>
+
+      <div class="callout warning">
+        <span class="callout-icon">⚠️</span>
+        <span>Les dépendances circulaires doivent être évitées autant que possible. Refactorisez votre architecture si possible plutôt que d'y recourir systématiquement.</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- F6 — Événements de cycle de vie -->
+    <section id="lifecycle-events">
+      <div class="chapter-header">
+        <span class="chapter-num">F6</span>
+        <h2>Événements de cycle de vie</h2>
+      </div>
+
+      <p>Nest fournit des <strong>hooks de cycle de vie</strong> qui donnent une visibilité sur les événements clés du cycle de l'application, et la possibilité d'agir (exécuter du code) lorsqu'ils se produisent.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Hook</th><th>Déclencheur</th></tr></thead>
+          <tbody>
+            <tr><td><code>onModuleInit()</code></td><td>Appelé une fois que le module hôte a été initialisé.</td></tr>
+            <tr><td><code>onApplicationBootstrap()</code></td><td>Appelé une fois que tous les modules sont initialisés, avant l'écoute des connexions.</td></tr>
+            <tr><td><code>onModuleDestroy()</code></td><td>Appelé après réception d'un signal de terminaison.</td></tr>
+            <tr><td><code>beforeApplicationShutdown()</code></td><td>Appelé après <code>onModuleDestroy()</code>, avant la fermeture des connexions.</td></tr>
+            <tr><td><code>onApplicationShutdown()</code></td><td>Appelé quand les connexions sont fermées.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="file-label">cats.service.ts</div>
+      <pre><code><span class="imp">import</span> { Injectable, OnModuleInit, OnModuleDestroy } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">CatsService</span> <span class="kw">implements</span> <span class="cls">OnModuleInit</span>, <span class="cls">OnModuleDestroy</span> {
+  <span class="fn">onModuleInit</span>() {
+    console.<span class="fn">log</span>(<span class="str">'Module initialisé !'</span>);
+  }
+
+  <span class="fn">onModuleDestroy</span>() {
+    console.<span class="fn">log</span>(<span class="str">'Module en cours de destruction...'</span>);
+  }
+}</code></pre>
+
+      <div class="callout hint">
+        <span class="callout-icon">💡</span>
+        <span>Pour utiliser les hooks de shutdown, activez-les d'abord : <code>app.enableShutdownHooks()</code>.</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- F7 — Tests -->
+    <section id="testing">
+      <div class="chapter-header">
+        <span class="chapter-num">F7</span>
+        <h2>Tests</h2>
+      </div>
+
+      <p>Nest s'intègre parfaitement avec <strong>Jest</strong> (framework de test par défaut) et <strong>Supertest</strong> pour les tests end-to-end. Le module de test de Nest (<code>@nestjs/testing</code>) fournit des utilitaires pour créer facilement des contextes de test.</p>
+
+      <h3>Tests unitaires</h3>
+      <div class="file-label">cats.controller.spec.ts</div>
+      <pre><code><span class="imp">import</span> { Test, TestingModule } <span class="imp">from</span> <span class="str">'@nestjs/testing'</span>;
+<span class="imp">import</span> { CatsController } <span class="imp">from</span> <span class="str">'./cats.controller'</span>;
+<span class="imp">import</span> { CatsService } <span class="imp">from</span> <span class="str">'./cats.service'</span>;
+
+describe(<span class="str">'CatsController'</span>, () => {
+  <span class="kw">let</span> controller: <span class="cls">CatsController</span>;
+
+  beforeEach(<span class="kw">async</span> () => {
+    <span class="kw">const</span> module: <span class="cls">TestingModule</span> = <span class="kw">await</span> Test.<span class="fn">createTestingModule</span>({
+      controllers: [CatsController],
+      providers: [CatsService],
+    }).<span class="fn">compile</span>();
+
+    controller = module.<span class="fn">get</span>&lt;<span class="cls">CatsController</span>&gt;(CatsController);
+  });
+
+  it(<span class="str">'should be defined'</span>, () => {
+    <span class="fn">expect</span>(controller).<span class="fn">toBeDefined</span>();
+  });
+});</code></pre>
+
+      <h3>Tests end-to-end (E2E)</h3>
+      <div class="file-label">cats.e2e-spec.ts</div>
+      <pre><code><span class="imp">import</span> * <span class="imp">as</span> request <span class="imp">from</span> <span class="str">'supertest'</span>;
+<span class="imp">import</span> { Test } <span class="imp">from</span> <span class="str">'@nestjs/testing'</span>;
+<span class="imp">import</span> { AppModule } <span class="imp">from</span> <span class="str">'../src/app.module'</span>;
+
+describe(<span class="str">'Cats (e2e)'</span>, () => {
+  <span class="kw">let</span> app;
+
+  beforeAll(<span class="kw">async</span> () => {
+    <span class="kw">const</span> moduleFixture = <span class="kw">await</span> Test.<span class="fn">createTestingModule</span>({
+      imports: [AppModule],
+    }).<span class="fn">compile</span>();
+
+    app = moduleFixture.<span class="fn">createNestApplication</span>();
+    <span class="kw">await</span> app.<span class="fn">init</span>();
+  });
+
+  it(<span class="str">'/cats (GET)'</span>, () => {
+    <span class="kw">return</span> <span class="fn">request</span>(app.<span class="fn">getHttpServer</span>())
+      .<span class="fn">get</span>(<span class="str">'/cats'</span>)
+      .<span class="fn">expect</span>(<span class="num">200</span>)
+      .<span class="fn">expect</span>(<span class="str">'Hello World!'</span>);
+  });
+});</code></pre>
+
+      <div class="tags">
+        <span class="tag">Jest</span>
+        <span class="tag">Supertest</span>
+        <span class="tag">TestingModule</span>
+        <span class="tag">Mocking</span>
+        <span class="tag">E2E</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════════════════════════════════
+         TECHNIQUES
+    ════════════════════════════════════════════════ -->
+    <div style="font-family:'Fraunces',serif; font-size:2rem; font-weight:800; color:var(--text-bright); margin-bottom:2rem; padding:1.5rem 2rem; background:var(--surface); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; gap:1rem;">
+      <span style="color:var(--accent); font-size:1.2rem;">⬡</span> Techniques
+    </div>
+
+    <!-- T1 — Configuration -->
+    <section id="configuration">
+      <div class="chapter-header">
+        <span class="chapter-num">T1</span>
+        <h2>Configuration</h2>
+      </div>
+
+      <p>Les applications fonctionnent souvent dans des <strong>environnements différents</strong> (développement, production…). En fonction de l'environnement, différents paramètres de configuration doivent être utilisés. Nest intègre le package <code>@nestjs/config</code> basé sur <a href="https://github.com/motdotla/dotenv" target="_blank">dotenv</a>.</p>
+
+      <h3>Installation</h3>
+      <pre><code>$ npm install @nestjs/config</code></pre>
+
+      <h3>Utilisation</h3>
+      <div class="file-label">app.module.ts</div>
+      <pre><code><span class="imp">import</span> { ConfigModule } <span class="imp">from</span> <span class="str">'@nestjs/config'</span>;
+
+<span class="dec">@Module</span>({
+  imports: [
+    ConfigModule.<span class="fn">forRoot</span>({
+      isGlobal: <span class="kw">true</span>,   <span class="cm">// disponible partout sans réimporter</span>
+      envFilePath: <span class="str">'.env'</span>,
+    }),
+  ],
+})
+<span class="kw">export class</span> <span class="cls">AppModule</span> {}</code></pre>
+
+      <h3>Lire les variables d'environnement</h3>
+      <pre><code><span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">AppService</span> {
+  <span class="kw">constructor</span>(<span class="kw">private</span> configService: <span class="cls">ConfigService</span>) {}
+
+  <span class="fn">getPort</span>(): <span class="cls">number</span> {
+    <span class="kw">return</span> this.configService.<span class="fn">get</span>&lt;<span class="cls">number</span>&gt;(<span class="str">'PORT'</span>);
+  }
+}</code></pre>
+
+      <h3>Schéma de validation avec Joi</h3>
+      <pre><code><span class="imp">import</span> * <span class="imp">as</span> Joi <span class="imp">from</span> <span class="str">'joi'</span>;
+
+ConfigModule.<span class="fn">forRoot</span>({
+  validationSchema: Joi.object({
+    NODE_ENV: Joi.string()
+      .<span class="fn">valid</span>(<span class="str">'development'</span>, <span class="str">'production'</span>, <span class="str">'test'</span>)
+      .<span class="fn">default</span>(<span class="str">'development'</span>),
+    PORT: Joi.number().<span class="fn">default</span>(<span class="num">3000</span>),
+  }),
+});</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- T2 — Base de données -->
+    <section id="database">
+      <div class="chapter-header">
+        <span class="chapter-num">T2</span>
+        <h2>Base de données</h2>
+      </div>
+
+      <p>Nest est agnostique par rapport à la base de données et s'intègre facilement avec n'importe quelle bibliothèque ou ORM SQL/NoSQL. Deux options sont populaires : <strong>TypeORM</strong> (SQL) et <strong>Mongoose</strong> (MongoDB).</p>
+
+      <h3>TypeORM (SQL)</h3>
+      <pre><code>$ npm install @nestjs/typeorm typeorm pg <span class="cm"># pour PostgreSQL</span></code></pre>
+
+      <div class="file-label">app.module.ts</div>
+      <pre><code><span class="imp">import</span> { TypeOrmModule } <span class="imp">from</span> <span class="str">'@nestjs/typeorm'</span>;
+
+<span class="dec">@Module</span>({
+  imports: [
+    TypeOrmModule.<span class="fn">forRoot</span>({
+      type: <span class="str">'postgres'</span>,
+      host: <span class="str">'localhost'</span>,
+      port: <span class="num">5432</span>,
+      username: <span class="str">'root'</span>,
+      password: <span class="str">'root'</span>,
+      database: <span class="str">'test'</span>,
+      entities: [__dirname + <span class="str">'/**/*.entity{.ts,.js}'</span>],
+      synchronize: <span class="kw">true</span>, <span class="cm">// ⚠ uniquement en dev</span>
+    }),
+  ],
+})
+<span class="kw">export class</span> <span class="cls">AppModule</span> {}</code></pre>
+
+      <h3>Entité</h3>
+      <div class="file-label">user.entity.ts</div>
+      <pre><code><span class="imp">import</span> { Entity, Column, PrimaryGeneratedColumn } <span class="imp">from</span> <span class="str">'typeorm'</span>;
+
+<span class="dec">@Entity</span>()
+<span class="kw">export class</span> <span class="cls">User</span> {
+  <span class="dec">@PrimaryGeneratedColumn</span>()
+  id: <span class="cls">number</span>;
+
+  <span class="dec">@Column</span>()
+  firstName: <span class="cls">string</span>;
+
+  <span class="dec">@Column</span>()
+  lastName: <span class="cls">string</span>;
+
+  <span class="dec">@Column</span>({ default: <span class="kw">true</span> })
+  isActive: <span class="cls">boolean</span>;
+}</code></pre>
+
+      <h3>Repository pattern</h3>
+      <pre><code><span class="dec">@Module</span>({
+  imports: [TypeOrmModule.<span class="fn">forFeature</span>([User])],
+  providers: [UsersService],
+})
+<span class="kw">export class</span> <span class="cls">UsersModule</span> {}
+
+<span class="cm">// Dans le service :</span>
+<span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">UsersService</span> {
+  <span class="kw">constructor</span>(
+    <span class="dec">@InjectRepository</span>(User)
+    <span class="kw">private</span> usersRepository: <span class="cls">Repository</span>&lt;<span class="cls">User</span>&gt;,
+  ) {}
+
+  <span class="fn">findAll</span>(): <span class="cls">Promise</span>&lt;<span class="cls">User</span>[]&gt; {
+    <span class="kw">return</span> this.usersRepository.<span class="fn">find</span>();
+  }
+}</code></pre>
+
+      <h3>Mongoose (MongoDB)</h3>
+      <pre><code>$ npm install @nestjs/mongoose mongoose</code></pre>
+
+      <div class="file-label">app.module.ts</div>
+      <pre><code><span class="imp">import</span> { MongooseModule } <span class="imp">from</span> <span class="str">'@nestjs/mongoose'</span>;
+
+<span class="dec">@Module</span>({
+  imports: [MongooseModule.<span class="fn">forRoot</span>(<span class="str">'mongodb://localhost/nest'</span>)],
+})
+<span class="kw">export class</span> <span class="cls">AppModule</span> {}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- T3 — Validation -->
+    <section id="validation">
+      <div class="chapter-header">
+        <span class="chapter-num">T3</span>
+        <h2>Validation</h2>
+      </div>
+
+      <p>La meilleure pratique est de valider la justesse de toutes les données envoyées dans une application web. Nest fonctionne parfaitement avec <strong>class-validator</strong> et <strong>class-transformer</strong>.</p>
+
+      <pre><code>$ npm install class-validator class-transformer</code></pre>
+
+      <h3>ValidationPipe global</h3>
+      <div class="file-label">main.ts</div>
+      <pre><code><span class="imp">import</span> { ValidationPipe } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="kw">async function</span> <span class="fn">bootstrap</span>() {
+  <span class="kw">const</span> app = <span class="kw">await</span> NestFactory.<span class="fn">create</span>(AppModule);
+  app.<span class="fn">useGlobalPipes</span>(<span class="kw">new</span> <span class="cls">ValidationPipe</span>({
+    whitelist: <span class="kw">true</span>,        <span class="cm">// supprime les propriétés non décorées</span>
+    forbidNonWhitelisted: <span class="kw">true</span>, <span class="cm">// erreur si propriétés inconnues</span>
+    transform: <span class="kw">true</span>,        <span class="cm">// transforme les types automatiquement</span>
+  }));
+  <span class="kw">await</span> app.<span class="fn">listen</span>(<span class="num">3000</span>);
+}
+<span class="fn">bootstrap</span>();</code></pre>
+
+      <h3>Décorer les DTOs</h3>
+      <div class="file-label">create-user.dto.ts</div>
+      <pre><code><span class="imp">import</span> { IsString, IsInt, IsEmail, MinLength, Min, Max } <span class="imp">from</span> <span class="str">'class-validator'</span>;
+
+<span class="kw">export class</span> <span class="cls">CreateUserDto</span> {
+  <span class="dec">@IsString</span>()
+  <span class="dec">@MinLength</span>(<span class="num">2</span>)
+  name: <span class="cls">string</span>;
+
+  <span class="dec">@IsEmail</span>()
+  email: <span class="cls">string</span>;
+
+  <span class="dec">@IsInt</span>()
+  <span class="dec">@Min</span>(<span class="num">0</span>)
+  <span class="dec">@Max</span>(<span class="num">120</span>)
+  age: <span class="cls">number</span>;
+}</code></pre>
+
+      <div class="tags">
+        <span class="tag">@IsString()</span>
+        <span class="tag">@IsEmail()</span>
+        <span class="tag">@IsInt()</span>
+        <span class="tag">@IsNotEmpty()</span>
+        <span class="tag">@MinLength()</span>
+        <span class="tag">@Max()</span>
+        <span class="tag">@IsOptional()</span>
+        <span class="tag">@IsEnum()</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- T4 — Cache -->
+    <section id="caching">
+      <div class="chapter-header">
+        <span class="chapter-num">T4</span>
+        <h2>Cache</h2>
+      </div>
+
+      <p>La mise en cache est une technique d'optimisation qui améliore les performances. Nest fournit un module de cache unifié via <code>@nestjs/cache-manager</code>, supportant plusieurs backends (mémoire, Redis…).</p>
+
+      <pre><code>$ npm install @nestjs/cache-manager cache-manager</code></pre>
+
+      <div class="file-label">app.module.ts</div>
+      <pre><code><span class="imp">import</span> { CacheModule } <span class="imp">from</span> <span class="str">'@nestjs/cache-manager'</span>;
+
+<span class="dec">@Module</span>({
+  imports: [
+    CacheModule.<span class="fn">register</span>({
+      isGlobal: <span class="kw">true</span>,
+      ttl: <span class="num">5000</span>, <span class="cm">// ms</span>
+      max: <span class="num">10</span>,   <span class="cm">// max items en cache</span>
+    }),
+  ],
+})
+<span class="kw">export class</span> <span class="cls">AppModule</span> {}</code></pre>
+
+      <h3>Auto-caching des routes</h3>
+      <pre><code><span class="dec">@Controller</span>(<span class="str">'cats'</span>)
+<span class="dec">@UseInterceptors</span>(CacheInterceptor) <span class="cm">// met en cache automatiquement les GET</span>
+<span class="kw">export class</span> <span class="cls">CatsController</span> {
+  <span class="dec">@Get</span>()
+  <span class="fn">findAll</span>() { ... }
+}</code></pre>
+
+      <h3>Cache programmatique</h3>
+      <pre><code><span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">AppService</span> {
+  <span class="kw">constructor</span>(<span class="dec">@Inject</span>(CACHE_MANAGER) <span class="kw">private</span> cacheManager: <span class="cls">Cache</span>) {}
+
+  <span class="kw">async</span> <span class="fn">getCachedValue</span>(key: <span class="cls">string</span>) {
+    <span class="kw">const</span> value = <span class="kw">await</span> this.cacheManager.<span class="fn">get</span>(key);
+    <span class="kw">if</span> (!value) {
+      <span class="kw">await</span> this.cacheManager.<span class="fn">set</span>(key, <span class="str">'nouvelle valeur'</span>, <span class="num">1000</span>);
+    }
+    <span class="kw">return</span> value;
+  }
+}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- T5 — Sérialisation -->
+    <section id="serialization">
+      <div class="chapter-header">
+        <span class="chapter-num">T5</span>
+        <h2>Sérialisation</h2>
+      </div>
+
+      <p>La sérialisation est le processus de transformation des objets avant de les renvoyer dans une réponse réseau. Nest utilise <strong>class-transformer</strong> via <code>ClassSerializerInterceptor</code> pour exclure ou transformer automatiquement des propriétés.</p>
+
+      <h3>Exclure des propriétés sensibles</h3>
+      <div class="file-label">user.entity.ts</div>
+      <pre><code><span class="imp">import</span> { Exclude, Expose } <span class="imp">from</span> <span class="str">'class-transformer'</span>;
+
+<span class="kw">export class</span> <span class="cls">UserEntity</span> {
+  id: <span class="cls">number</span>;
+  firstName: <span class="cls">string</span>;
+  lastName: <span class="cls">string</span>;
+
+  <span class="dec">@Exclude</span>()
+  password: <span class="cls">string</span>;
+
+  <span class="kw">constructor</span>(partial: Partial&lt;<span class="cls">UserEntity</span>&gt;) {
+    Object.<span class="fn">assign</span>(<span class="kw">this</span>, partial);
+  }
+}</code></pre>
+
+      <div class="file-label">users.controller.ts</div>
+      <pre><code><span class="dec">@UseInterceptors</span>(ClassSerializerInterceptor)
+<span class="dec">@Get</span>()
+<span class="fn">findOne</span>(): <span class="cls">UserEntity</span> {
+  <span class="kw">return new</span> <span class="cls">UserEntity</span>({
+    id: <span class="num">1</span>,
+    firstName: <span class="str">'Jean'</span>,
+    lastName: <span class="str">'Dupont'</span>,
+    password: <span class="str">'secret'</span>, <span class="cm">// ← sera exclu de la réponse</span>
+  });
+}</code></pre>
+
+      <h3>Transformer des propriétés</h3>
+      <pre><code><span class="imp">import</span> { Transform } <span class="imp">from</span> <span class="str">'class-transformer'</span>;
+
+<span class="kw">export class</span> <span class="cls">UserEntity</span> {
+  <span class="dec">@Transform</span>(({ value }) => value.<span class="fn">toUpperCase</span>())
+  name: <span class="cls">string</span>;
+}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- T6 — Tâches planifiées -->
+    <section id="task-scheduling">
+      <div class="chapter-header">
+        <span class="chapter-num">T6</span>
+        <h2>Tâches planifiées</h2>
+      </div>
+
+      <p>La planification de tâches permet d'exécuter du code arbitraire (méthodes/fonctions) à une <strong>date/heure fixe</strong>, à intervalles récurrents, ou après un délai donné. Nest utilise le package <code>@nestjs/schedule</code> basé sur <a href="https://github.com/kelektiv/node-cron" target="_blank">node-cron</a>.</p>
+
+      <pre><code>$ npm install @nestjs/schedule</code></pre>
+
+      <div class="file-label">app.module.ts</div>
+      <pre><code><span class="imp">import</span> { ScheduleModule } <span class="imp">from</span> <span class="str">'@nestjs/schedule'</span>;
+
+<span class="dec">@Module</span>({
+  imports: [ScheduleModule.<span class="fn">forRoot</span>()],
+})
+<span class="kw">export class</span> <span class="cls">AppModule</span> {}</code></pre>
+
+      <h3>Décorateurs de planification</h3>
+      <div class="file-label">tasks.service.ts</div>
+      <pre><code><span class="imp">import</span> { Cron, Interval, Timeout } <span class="imp">from</span> <span class="str">'@nestjs/schedule'</span>;
+
+<span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">TasksService</span> {
+  <span class="cm">// S'exécute chaque minute</span>
+  <span class="dec">@Cron</span>(<span class="str">'45 * * * * *'</span>)
+  <span class="fn">handleCron</span>() {
+    console.<span class="fn">log</span>(<span class="str">'Tâche exécutée à la seconde 45'</span>);
+  }
+
+  <span class="cm">// S'exécute toutes les 10 secondes</span>
+  <span class="dec">@Interval</span>(<span class="num">10000</span>)
+  <span class="fn">handleInterval</span>() {
+    console.<span class="fn">log</span>(<span class="str">'Exécuté toutes les 10s'</span>);
+  }
+
+  <span class="cm">// S'exécute une seule fois après 5 secondes</span>
+  <span class="dec">@Timeout</span>(<span class="num">5000</span>)
+  <span class="fn">handleTimeout</span>() {
+    console.<span class="fn">log</span>(<span class="str">'Exécuté une fois après 5s'</span>);
+  }
+}</code></pre>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Expression Cron</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>* * * * * *</code></td><td>Chaque seconde</td></tr>
+            <tr><td><code>0 * * * * *</code></td><td>Chaque minute</td></tr>
+            <tr><td><code>0 0 * * * *</code></td><td>Chaque heure</td></tr>
+            <tr><td><code>0 0 0 * * *</code></td><td>Chaque jour à minuit</td></tr>
+            <tr><td><code>0 0 0 * * 0</code></td><td>Chaque dimanche à minuit</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- T7 — Logging -->
+    <section id="logging">
+      <div class="chapter-header">
+        <span class="chapter-num">T7</span>
+        <h2>Logging</h2>
+      </div>
+
+      <p>Nest intègre un <strong>logger textuel intégré</strong> utilisé lors du démarrage de l'application et dans plusieurs autres circonstances (gestion des exceptions…). Cette fonctionnalité est fournie par la classe <code>Logger</code> dans <code>@nestjs/common</code>.</p>
+
+      <h3>Logger de base</h3>
+      <pre><code><span class="imp">import</span> { Logger } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">CatsService</span> {
+  <span class="kw">private readonly</span> logger = <span class="kw">new</span> <span class="cls">Logger</span>(CatsService.name);
+
+  <span class="fn">findAll</span>() {
+    this.logger.<span class="fn">log</span>(<span class="str">'Récupération de tous les chats...'</span>);
+    this.logger.<span class="fn">warn</span>(<span class="str">'Avertissement important'</span>);
+    this.logger.<span class="fn">error</span>(<span class="str">'Quelque chose a mal tourné'</span>);
+    this.logger.<span class="fn">debug</span>(<span class="str">'Infos de débogage'</span>);
+    this.logger.<span class="fn">verbose</span>(<span class="str">'Données détaillées'</span>);
+  }
+}</code></pre>
+
+      <h3>Logger personnalisé</h3>
+      <p>Pour intégrer un logger tiers (Winston, Pino…), implémentez l'interface <code>LoggerService</code> :</p>
+      <pre><code><span class="imp">import</span> { LoggerService } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="kw">export class</span> <span class="cls">MyLogger</span> <span class="kw">implements</span> <span class="cls">LoggerService</span> {
+  <span class="fn">log</span>(message: <span class="cls">string</span>) { <span class="cm">/* ... */</span> }
+  <span class="fn">error</span>(message: <span class="cls">string</span>, trace: <span class="cls">string</span>) { <span class="cm">/* ... */</span> }
+  <span class="fn">warn</span>(message: <span class="cls">string</span>) { <span class="cm">/* ... */</span> }
+}
+
+<span class="cm">// Dans main.ts</span>
+<span class="kw">const</span> app = <span class="kw">await</span> NestFactory.<span class="fn">create</span>(AppModule, {
+  logger: <span class="kw">new</span> <span class="cls">MyLogger</span>(),
+});</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- T8 — Upload de fichiers -->
+    <section id="file-upload">
+      <div class="chapter-header">
+        <span class="chapter-num">T8</span>
+        <h2>Upload de fichiers</h2>
+      </div>
+
+      <p>Nest fournit un module d'upload de fichiers basé sur le middleware <strong>multer</strong>. Multer gère les données du format <code>multipart/form-data</code>.</p>
+
+      <pre><code>$ npm install @types/multer <span class="cm">--save-dev</span></code></pre>
+
+      <h3>Upload d'un fichier unique</h3>
+      <div class="file-label">upload.controller.ts</div>
+      <pre><code><span class="imp">import</span> { FileInterceptor, UploadedFile } <span class="imp">from</span> <span class="str">'@nestjs/platform-express'</span>;
+
+<span class="dec">@Post</span>(<span class="str">'upload'</span>)
+<span class="dec">@UseInterceptors</span>(<span class="fn">FileInterceptor</span>(<span class="str">'file'</span>))
+<span class="fn">uploadFile</span>(<span class="dec">@UploadedFile</span>() file: <span class="cls">Express.Multer.File</span>) {
+  console.<span class="fn">log</span>(file);
+  <span class="kw">return</span> { filename: file.originalname, size: file.size };
+}</code></pre>
+
+      <h3>Upload de plusieurs fichiers</h3>
+      <pre><code><span class="dec">@Post</span>(<span class="str">'uploads'</span>)
+<span class="dec">@UseInterceptors</span>(<span class="fn">FilesInterceptor</span>(<span class="str">'files'</span>, <span class="num">10</span>)) <span class="cm">// max 10 fichiers</span>
+<span class="fn">uploadFiles</span>(<span class="dec">@UploadedFiles</span>() files: <span class="cls">Express.Multer.File</span>[]) {
+  <span class="kw">return</span> files.<span class="fn">map</span>(f => ({ name: f.originalname, size: f.size }));
+}</code></pre>
+
+      <h3>Valider le type de fichier</h3>
+      <pre><code><span class="dec">@Post</span>(<span class="str">'upload'</span>)
+<span class="dec">@UseInterceptors</span>(<span class="fn">FileInterceptor</span>(<span class="str">'file'</span>))
+<span class="fn">uploadFile</span>(
+  <span class="dec">@UploadedFile</span>(
+    <span class="kw">new</span> <span class="cls">ParseFilePipe</span>({
+      validators: [
+        <span class="kw">new</span> <span class="cls">MaxFileSizeValidator</span>({ maxSize: <span class="num">1000000</span> }), <span class="cm">// 1 MB</span>
+        <span class="kw">new</span> <span class="cls">FileTypeValidator</span>({ fileType: <span class="str">'image/jpeg'</span> }),
+      ],
+    }),
+  )
+  file: <span class="cls">Express.Multer.File</span>,
+) {}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ═══════════════════════════════════════════════
+         SÉCURITÉ
+    ════════════════════════════════════════════════ -->
+    <div style="font-family:'Fraunces',serif; font-size:2rem; font-weight:800; color:var(--text-bright); margin-bottom:2rem; padding:1.5rem 2rem; background:var(--surface); border:1px solid var(--border); border-radius:10px; display:flex; align-items:center; gap:1rem;">
+      <span style="color:var(--accent); font-size:1.2rem;">⬡</span> Sécurité
+    </div>
+
+    <!-- S1 — Authentification -->
+    <section id="authentication">
+      <div class="chapter-header">
+        <span class="chapter-num">S1</span>
+        <h2>Authentification</h2>
+      </div>
+
+      <p>L'authentification est une partie <strong>essentielle</strong> de la plupart des applications. Nest recommande d'utiliser <a href="https://www.passportjs.org/" target="_blank">Passport.js</a> via <code>@nestjs/passport</code>, la bibliothèque Node la plus populaire pour l'authentification.</p>
+
+      <pre><code>$ npm install @nestjs/passport passport passport-local
+$ npm install @nestjs/jwt passport-jwt
+$ npm install @types/passport-local @types/passport-jwt <span class="cm">--save-dev</span></code></pre>
+
+      <h3>Stratégie locale (username/password)</h3>
+      <div class="file-label">local.strategy.ts</div>
+      <pre><code><span class="imp">import</span> { Strategy } <span class="imp">from</span> <span class="str">'passport-local'</span>;
+<span class="imp">import</span> { PassportStrategy } <span class="imp">from</span> <span class="str">'@nestjs/passport'</span>;
+
+<span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">LocalStrategy</span> <span class="kw">extends</span> <span class="cls">PassportStrategy</span>(Strategy) {
+  <span class="kw">constructor</span>(<span class="kw">private</span> authService: <span class="cls">AuthService</span>) {
+    <span class="kw">super</span>();
+  }
+
+  <span class="kw">async</span> <span class="fn">validate</span>(username: <span class="cls">string</span>, password: <span class="cls">string</span>): <span class="cls">Promise</span>&lt;<span class="cls">any</span>&gt; {
+    <span class="kw">const</span> user = <span class="kw">await</span> this.authService.<span class="fn">validateUser</span>(username, password);
+    <span class="kw">if</span> (!user) <span class="kw">throw new</span> <span class="cls">UnauthorizedException</span>();
+    <span class="kw">return</span> user;
+  }
+}</code></pre>
+
+      <h3>Stratégie JWT</h3>
+      <div class="file-label">jwt.strategy.ts</div>
+      <pre><code><span class="imp">import</span> { ExtractJwt, Strategy } <span class="imp">from</span> <span class="str">'passport-jwt'</span>;
+<span class="imp">import</span> { PassportStrategy } <span class="imp">from</span> <span class="str">'@nestjs/passport'</span>;
+
+<span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">JwtStrategy</span> <span class="kw">extends</span> <span class="cls">PassportStrategy</span>(Strategy) {
+  <span class="kw">constructor</span>() {
+    <span class="kw">super</span>({
+      jwtFromRequest: ExtractJwt.<span class="fn">fromAuthHeaderAsBearerToken</span>(),
+      ignoreExpiration: <span class="kw">false</span>,
+      secretOrKey: process.env.JWT_SECRET,
+    });
+  }
+
+  <span class="kw">async</span> <span class="fn">validate</span>(payload: <span class="cls">any</span>) {
+    <span class="kw">return</span> { userId: payload.sub, username: payload.username };
+  }
+}</code></pre>
+
+      <h3>Générer un token JWT</h3>
+      <div class="file-label">auth.service.ts</div>
+      <pre><code><span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">AuthService</span> {
+  <span class="kw">constructor</span>(<span class="kw">private</span> jwtService: <span class="cls">JwtService</span>) {}
+
+  <span class="kw">async</span> <span class="fn">login</span>(user: <span class="cls">any</span>) {
+    <span class="kw">const</span> payload = { username: user.username, sub: user.userId };
+    <span class="kw">return</span> {
+      access_token: this.jwtService.<span class="fn">sign</span>(payload),
+    };
+  }
+}</code></pre>
+
+      <h3>Protéger une route</h3>
+      <pre><code><span class="dec">@UseGuards</span>(AuthGuard(<span class="str">'jwt'</span>))
+<span class="dec">@Get</span>(<span class="str">'profile'</span>)
+<span class="fn">getProfile</span>(<span class="dec">@Request</span>() req) {
+  <span class="kw">return</span> req.user;
+}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- S2 — Autorisation -->
+    <section id="authorization">
+      <div class="chapter-header">
+        <span class="chapter-num">S2</span>
+        <h2>Autorisation</h2>
+      </div>
+
+      <p>L'<strong>autorisation</strong> détermine ce qu'un utilisateur authentifié est autorisé à faire. Nest supporte plusieurs approches : RBAC (Role-Based Access Control), ABAC (Attribute-Based…).</p>
+
+      <h3>RBAC de base</h3>
+      <div class="file-label">roles.decorator.ts</div>
+      <pre><code><span class="imp">import</span> { SetMetadata } <span class="imp">from</span> <span class="str">'@nestjs/common'</span>;
+
+<span class="kw">export enum</span> <span class="cls">Role</span> {
+  User = <span class="str">'user'</span>,
+  Admin = <span class="str">'admin'</span>,
+}
+
+<span class="kw">export const</span> ROLES_KEY = <span class="str">'roles'</span>;
+<span class="kw">export const</span> Roles = (...roles: <span class="cls">Role</span>[]) => <span class="fn">SetMetadata</span>(ROLES_KEY, roles);</code></pre>
+
+      <div class="file-label">roles.guard.ts</div>
+      <pre><code><span class="dec">@Injectable</span>()
+<span class="kw">export class</span> <span class="cls">RolesGuard</span> <span class="kw">implements</span> <span class="cls">CanActivate</span> {
+  <span class="kw">constructor</span>(<span class="kw">private</span> reflector: <span class="cls">Reflector</span>) {}
+
+  <span class="fn">canActivate</span>(context: <span class="cls">ExecutionContext</span>): <span class="cls">boolean</span> {
+    <span class="kw">const</span> requiredRoles = this.reflector.<span class="fn">getAllAndOverride</span>&lt;<span class="cls">Role</span>[]&gt;(ROLES_KEY, [
+      context.<span class="fn">getHandler</span>(),
+      context.<span class="fn">getClass</span>(),
+    ]);
+    <span class="kw">if</span> (!requiredRoles) <span class="kw">return true</span>;
+    <span class="kw">const</span> { user } = context.<span class="fn">switchToHttp</span>().<span class="fn">getRequest</span>();
+    <span class="kw">return</span> requiredRoles.<span class="fn">some</span>(role => user.roles?.includes(role));
+  }
+}</code></pre>
+
+      <h3>Utilisation</h3>
+      <pre><code><span class="dec">@Roles</span>(Role.Admin)
+<span class="dec">@UseGuards</span>(AuthGuard(<span class="str">'jwt'</span>), RolesGuard)
+<span class="dec">@Get</span>(<span class="str">'admin-only'</span>)
+<span class="fn">adminRoute</span>() {
+  <span class="kw">return</span> <span class="str">'Réservé aux admins'</span>;
+}</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- S3 — Chiffrement & Hachage -->
+    <section id="encryption">
+      <div class="chapter-header">
+        <span class="chapter-num">S3</span>
+        <h2>Chiffrement &amp; Hachage</h2>
+      </div>
+
+      <p>Le <strong>chiffrement</strong> transforme des données de manière réversible, tandis que le <strong>hachage</strong> est une transformation à sens unique. Nest recommande <strong>bcrypt</strong> pour le hachage de mots de passe et le module natif <code>crypto</code> de Node.js pour le chiffrement.</p>
+
+      <h3>Hachage de mots de passe avec bcrypt</h3>
+      <pre><code>$ npm install bcrypt
+$ npm install @types/bcrypt <span class="cm">--save-dev</span></code></pre>
+
+      <pre><code><span class="imp">import</span> * <span class="imp">as</span> bcrypt <span class="imp">from</span> <span class="str">'bcrypt'</span>;
+
+<span class="kw">const</span> saltRounds = <span class="num">10</span>;
+
+<span class="cm">// Hacher un mot de passe</span>
+<span class="kw">const</span> hash = <span class="kw">await</span> bcrypt.<span class="fn">hash</span>(password, saltRounds);
+
+<span class="cm">// Vérifier un mot de passe</span>
+<span class="kw">const</span> isMatch = <span class="kw">await</span> bcrypt.<span class="fn">compare</span>(plainText, hash);</code></pre>
+
+      <h3>Chiffrement symétrique (AES)</h3>
+      <pre><code><span class="imp">import</span> { createCipheriv, randomBytes, scrypt } <span class="imp">from</span> <span class="str">'crypto'</span>;
+<span class="imp">import</span> { promisify } <span class="imp">from</span> <span class="str">'util'</span>;
+
+<span class="kw">const</span> iv = randomBytes(<span class="num">16</span>);
+<span class="kw">const</span> password = <span class="str">'mot-de-passe-secret'</span>;
+
+<span class="cm">// Dériver une clé 32 octets depuis le mot de passe</span>
+<span class="kw">const</span> key = (<span class="kw">await</span> (<span class="fn">promisify</span>(scrypt))(password, <span class="str">'salt'</span>, <span class="num">32</span>)) <span class="kw">as</span> <span class="cls">Buffer</span>;
+<span class="kw">const</span> cipher = <span class="fn">createCipheriv</span>(<span class="str">'aes-256-ctr'</span>, key, iv);
+
+<span class="kw">const</span> textToEncrypt = <span class="str">'données sensibles'</span>;
+<span class="kw">const</span> encryptedText = <span class="cls">Buffer</span>.<span class="fn">concat</span>([
+  cipher.<span class="fn">update</span>(textToEncrypt),
+  cipher.<span class="fn">final</span>(),
+]);</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- S4 — Helmet -->
+    <section id="helmet">
+      <div class="chapter-header">
+        <span class="chapter-num">S4</span>
+        <h2>Helmet</h2>
+      </div>
+
+      <p><a href="https://helmetjs.github.io/" target="_blank">Helmet</a> protège votre application en définissant divers <strong>en-têtes HTTP de sécurité</strong>. C'est généralement une bonne pratique de configurer Helmet dans vos applications Express.</p>
+
+      <pre><code>$ npm install helmet</code></pre>
+
+      <div class="file-label">main.ts</div>
+      <pre><code><span class="imp">import</span> helmet <span class="imp">from</span> <span class="str">'helmet'</span>;
+
+<span class="kw">async function</span> <span class="fn">bootstrap</span>() {
+  <span class="kw">const</span> app = <span class="kw">await</span> NestFactory.<span class="fn">create</span>(AppModule);
+  app.<span class="fn">use</span>(<span class="fn">helmet</span>());
+  <span class="kw">await</span> app.<span class="fn">listen</span>(<span class="num">3000</span>);
+}
+<span class="fn">bootstrap</span>();</code></pre>
+
+      <h3>En-têtes définis par Helmet</h3>
+      <div class="tags">
+        <span class="tag">Content-Security-Policy</span>
+        <span class="tag">X-Frame-Options</span>
+        <span class="tag">X-Content-Type-Options</span>
+        <span class="tag">Strict-Transport-Security</span>
+        <span class="tag">X-XSS-Protection</span>
+        <span class="tag">Referrer-Policy</span>
+      </div>
+
+      <div class="callout warning">
+        <span class="callout-icon">⚠️</span>
+        <span>Avec Fastify, utilisez <code>@fastify/helmet</code> au lieu de <code>helmet</code>. Les deux ont des APIs légèrement différentes.</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- S5 — CORS -->
+    <section id="cors">
+      <div class="chapter-header">
+        <span class="chapter-num">S5</span>
+        <h2>CORS</h2>
+      </div>
+
+      <p>Le Cross-Origin Resource Sharing (<strong>CORS</strong>) est un mécanisme qui permet de contrôler les ressources demandées depuis un autre domaine. Nest expose la méthode <code>enableCors()</code> basée sur le package <a href="https://github.com/expressjs/cors" target="_blank">cors</a>.</p>
+
+      <h3>Activation simple</h3>
+      <div class="file-label">main.ts</div>
+      <pre><code><span class="kw">const</span> app = <span class="kw">await</span> NestFactory.<span class="fn">create</span>(AppModule);
+app.<span class="fn">enableCors</span>();
+<span class="kw">await</span> app.<span class="fn">listen</span>(<span class="num">3000</span>);</code></pre>
+
+      <h3>Configuration avancée</h3>
+      <pre><code>app.<span class="fn">enableCors</span>({
+  origin: [<span class="str">'https://mon-domaine.com'</span>, <span class="str">'https://app.mon-domaine.com'</span>],
+  methods: [<span class="str">'GET'</span>, <span class="str">'POST'</span>, <span class="str">'PUT'</span>, <span class="str">'DELETE'</span>, <span class="str">'PATCH'</span>],
+  credentials: <span class="kw">true</span>,
+  allowedHeaders: [<span class="str">'Content-Type'</span>, <span class="str">'Authorization'</span>],
+});</code></pre>
+
+      <h3>Via le décorateur @Module</h3>
+      <pre><code><span class="kw">const</span> app = <span class="kw">await</span> NestFactory.<span class="fn">create</span>(AppModule, { cors: <span class="kw">true</span> });</code></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- S6 — CSRF -->
+    <section id="csrf">
+      <div class="chapter-header">
+        <span class="chapter-num">S6</span>
+        <h2>Protection CSRF</h2>
+      </div>
+
+      <p>La falsification de requête intersite (<strong>CSRF</strong>) est une attaque qui pousse des utilisateurs authentifiés à exécuter des actions non désirées. Nest recommande le package <code>csrf-csrf</code> (anciennement <code>csurf</code>).</p>
+
+      <pre><code>$ npm install csrf-csrf cookie-parser</code></pre>
+
+      <div class="file-label">main.ts</div>
+      <pre><code><span class="imp">import</span> { doubleCsrf } <span class="imp">from</span> <span class="str">'csrf-csrf'</span>;
+<span class="imp">import</span> * <span class="imp">as</span> cookieParser <span class="imp">from</span> <span class="str">'cookie-parser'</span>;
+
+<span class="kw">async function</span> <span class="fn">bootstrap</span>() {
+  <span class="kw">const</span> app = <span class="kw">await</span> NestFactory.<span class="fn">create</span>(AppModule);
+  app.<span class="fn">use</span>(<span class="fn">cookieParser</span>());
+
+  <span class="kw">const</span> { doubleCsrfProtection } = <span class="fn">doubleCsrf</span>({
+    getSecret: () => <span class="str">'votre-secret'</span>,
+    cookieName: <span class="str">'__Host-psifi.x-csrf-token'</span>,
+  });
+
+  app.<span class="fn">use</span>(doubleCsrfProtection);
+  <span class="kw">await</span> app.<span class="fn">listen</span>(<span class="num">3000</span>);
+}
+<span class="fn">bootstrap</span>();</code></pre>
+
+      <div class="callout hint">
+        <span class="callout-icon">💡</span>
+        <span>La protection CSRF n'est nécessaire que pour les applications basées sur des cookies (sessions). Les APIs REST utilisant JWT dans les en-têtes Authorization ne sont pas vulnérables au CSRF.</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- S7 — Rate Limiting -->
+    <section id="rate-limiting">
+      <div class="chapter-header">
+        <span class="chapter-num">S7</span>
+        <h2>Rate Limiting</h2>
+      </div>
+
+      <p>Le rate limiting (limitation de débit) protège votre application contre les attaques <strong>brute-force</strong> et les abus. Nest fournit le package <code>@nestjs/throttler</code> pour cette fonctionnalité.</p>
+
+      <pre><code>$ npm install @nestjs/throttler</code></pre>
+
+      <div class="file-label">app.module.ts</div>
+      <pre><code><span class="imp">import</span> { ThrottlerModule, ThrottlerGuard } <span class="imp">from</span> <span class="str">'@nestjs/throttler'</span>;
+
+<span class="dec">@Module</span>({
+  imports: [
+    ThrottlerModule.<span class="fn">forRoot</span>([{
+      ttl: <span class="num">60000</span>,  <span class="cm">// fenêtre de temps : 60 secondes</span>
+      limit: <span class="num">10</span>,   <span class="cm">// max 10 requêtes par fenêtre</span>
+    }]),
+  ],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
+  ],
+})
+<span class="kw">export class</span> <span class="cls">AppModule</span> {}</code></pre>
+
+      <h3>Ignorer le rate limiting sur une route</h3>
+      <pre><code><span class="imp">import</span> { SkipThrottle, Throttle } <span class="imp">from</span> <span class="str">'@nestjs/throttler'</span>;
+
+<span class="dec">@SkipThrottle</span>() <span class="cm">// désactive le rate limiting pour ce contrôleur</span>
+<span class="dec">@Controller</span>(<span class="str">'cats'</span>)
+<span class="kw">export class</span> <span class="cls">CatsController</span> {
+
+  <span class="dec">@Throttle</span>({ default: { limit: <span class="num">3</span>, ttl: <span class="num">60000</span> } }) <span class="cm">// surcharge pour cette route</span>
+  <span class="dec">@Get</span>()
+  <span class="fn">findAll</span>() {}
+}</code></pre>
+
+      <div class="callout hint">
+        <span class="callout-icon">💡</span>
+        <span>Pour un rate limiting distribué (multi-instances), utilisez le store Redis : <code>npm install @nestjs/throttler-storage-redis</code>.</span>
+      </div>
+
+      <h3>Résumé — Sécurité NestJS</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Menace</th><th>Solution recommandée</th><th>Package</th></tr></thead>
+          <tbody>
+            <tr><td>Identifiants volés</td><td>Authentification JWT + bcrypt</td><td><code>@nestjs/jwt</code>, <code>bcrypt</code></td></tr>
+            <tr><td>Accès non autorisé</td><td>Guards + RBAC</td><td><code>@nestjs/passport</code></td></tr>
+            <tr><td>En-têtes dangereux</td><td>Helmet</td><td><code>helmet</code></td></tr>
+            <tr><td>Requêtes cross-origin</td><td>CORS</td><td>intégré</td></tr>
+            <tr><td>Attaques CSRF</td><td>Double Submit Cookie</td><td><code>csrf-csrf</code></td></tr>
+            <tr><td>Brute-force / DDoS</td><td>Rate Limiting</td><td><code>@nestjs/throttler</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- FOOTER -->
+    <footer style="color: var(--text-muted); font-size: 0.8rem; padding-top: 2rem; border-top: 1px solid var(--border);">
+      <p>Documentation traduite et adaptée depuis <a href="https://docs.nestjs.com" target="_blank">docs.nestjs.com</a>. NestJS est sous licence MIT par Kamil Myśliwiec.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('aside a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -75% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
